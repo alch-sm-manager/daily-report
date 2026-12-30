@@ -1,5 +1,5 @@
 // Email reminders. The database calls this every hour; the Settings page calls it for a sample.
-// Secrets needed: GMAIL_USER, GMAIL_APP_PASSWORD, APP_URL.
+// Secrets needed: GMAIL_USER, GMAIL_APP_PASSWORD.
 import nodemailer from "npm:nodemailer@6.9.16";
 import "./logic.js";
 // deno-lint-ignore no-explicit-any
@@ -21,8 +21,8 @@ Deno.serve(async (q) => {
     const cfg = d.cfg, r = cfg.reminder ?? {}, M = Object.fromEntries(d.entries.map((e: { date: string; branch: string }) => [L.key(e.date, e.branch), e]));
     if (!sample && (!r.on || hour < r.hour)) return reply("Not now");
     if (!sample && r.from && r.from > cfg.start) cfg.start = r.from;
-    const list = L.reminders(cfg, d.emails, (x: string, b: string) => M[L.key(x, b)], today, env("APP_URL"));
-    const mail = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: env("GMAIL_USER"), pass: env("GMAIL_APP_PASSWORD") } });
+    const list = L.reminders(cfg, d.emails, (x: string, b: string) => M[L.key(x, b)], today, env("APP_URL") || "https://alch-sm-manager.github.io/daily-report/");
+    const mail = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: env("GMAIL_USER"), pass: env("GMAIL_APP_PASSWORD").replace(/\s/g, "") } });
     const send = (to: string, subject: string, text: string) => mail.sendMail({ from: { name: "Daily report", address: env("GMAIL_USER") }, to, subject, text });
     if (sample) {
       if (!list.length) return reply("No empty boxes to use as a sample");
