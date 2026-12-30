@@ -170,3 +170,7 @@ revoke all on all functions in schema app from public, anon, authenticated;
 revoke all on function public.baca(jsonb), public.simpan(jsonb), public.remind_read(text, text), public.remind_done(jsonb, text, text) from public, anon, authenticated;
 grant execute on function public.baca(jsonb), public.simpan(jsonb) to anon, authenticated;
 grant execute on function public.remind_read(text, text), public.remind_done(jsonb, text, text) to service_role;
+alter function app.ms() set search_path = '';
+alter function app.merge(jsonb, jsonb) set search_path = '';
+alter function app.siapa(text) set search_path = '';
+alter function app.bersih(jsonb, text, jsonb) set search_path = '';
