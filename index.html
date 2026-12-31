@@ -119,13 +119,18 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
 <script src="config.js"></script>
 <script src="logic.js"></script>
-<style>#keluar{margin-block:8px}#masuk{max-width:420px;margin:12vh auto;padding:0 16px}#masuk input{margin:6px 0 12px;font-size:22px;letter-spacing:.08em;text-transform:uppercase}#masuk button{width:100%}#masuk .bs{display:grid;gap:10px;margin:16px 0}#masuk .bs button{min-height:56px;font-size:18px;font-weight:700}#masuk form{margin-top:10px}</style>
-<div id="masuk" hidden><h1>Daily report</h1><p>Choose your branch.</p><div class="bs"><button class="k" data-kod="HQ">HQ</button><button class="k" data-kod="IPOH">Ipoh</button><button class="k" data-kod="KB">Kota Bharu</button><button class="k" data-kod="JB">Johor Bahru</button></div><button id="kod-m" aria-expanded="false" aria-controls="kod-f">Manager</button><form id="kod-f" hidden><label for="kod">Manager code</label><input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="k" id="kod-ok">Enter</button></form><p id="kod-e" class="red" role="alert" style="margin-top:12px"></p></div>
+<style>#keluar{margin-block:8px}#masuk{max-width:420px;margin:12vh auto;padding:0 16px}#masuk input{margin:6px 0 12px;font-size:22px;letter-spacing:.08em;text-transform:uppercase}#masuk button{width:100%}#masuk .bs:not([hidden]){display:grid;gap:10px;margin:16px 0}#masuk .bs button{min-height:56px;font-size:18px;font-weight:700}#masuk form{margin-top:10px}</style>
+<div id="masuk" hidden><h1>Daily report</h1><p id="kod-t">Choose your branch.</p><div class="bs"><button class="k" data-kod="HQ">HQ</button><button class="k" data-kod="IPOH">Ipoh</button><button class="k" data-kod="KB">Kota Bharu</button><button class="k" data-kod="JB">Johor Bahru</button></div><button id="kod-m" aria-expanded="false" aria-controls="kod-f">Manager</button><form id="kod-f" hidden><label for="kod">Manager code</label><input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="k" id="kod-ok">Enter</button></form><p id="kod-e" class="red" role="alert" style="margin-top:12px"></p></div>
 <script>
 {
 // Connects the app to the Supabase database.
 const box=document.getElementById('masuk'),head=document.querySelector('header'),view=document.getElementById('view');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
+// A link ending in #k=CODE opens the report without typing. The code is taken out of the address at once.
+const link=()=>{const m=location.hash.match(/^#k=([\w-]+)$/);if(m){ls('kod',m[1].toUpperCase());history.replaceState(null,'',location.pathname)}return !!m};
+link();addEventListener('hashchange',()=>{if(link())location.reload()});
+const OPEN=!!window.DB.open;
+if(!OPEN){box.querySelector('.bs').hidden=document.getElementById('kod-m').hidden=true;document.getElementById('kod-f').hidden=false;document.getElementById('kod-t').textContent='Enter the code your manager gave you.';box.querySelector('label').textContent='Access code'}
 let kod=ls('kod')||'',mgr=false,since=0,ready=false,pulling=null,again=false,gen=0,booted=false,keepQ=false;
 const months={},docs=new Map(),subs=[];
 const U=window.DB.url,H={apikey:window.DB.key,'content-type':'application/json'};
@@ -141,9 +146,9 @@ async function pull(){
 const quiet=()=>{const g=gen;return pull().catch(e=>{if(g===gen&&/KOD/.test(e.message))keluar()})};
 // Forget everything read with the last code.
 const forget=()=>{gen++;ready=mgr=again=false;pulling=null;since=0;subs.length=0;docs.clear();for(const m in months)delete months[m]};
-const showM=on=>{document.getElementById('kod-f').hidden=!on;document.getElementById('kod-m').setAttribute('aria-expanded',on)};
-const lock=t=>{ls('kod',null);kod='';forget();document.getElementById('kod').value='';showM(false);head.hidden=view.hidden=true;box.hidden=false;document.getElementById('kod-e').textContent=t;box.querySelector('.bs button').focus()};
-const keluar=()=>{keepQ=true;lock('The manager code has changed. Choose a branch, or enter the new code.')};
+const showM=on=>{if(!OPEN)return;document.getElementById('kod-f').hidden=!on;document.getElementById('kod-m').setAttribute('aria-expanded',on)};
+const lock=t=>{ls('kod',null);kod='';forget();document.getElementById('kod').value='';showM(false);head.hidden=view.hidden=true;box.hidden=false;document.getElementById('kod-e').textContent=t;(OPEN?box.querySelector('.bs button'):document.getElementById('kod')).focus()};
+const keluar=()=>{keepQ=true;lock(OPEN?'The manager code has changed. Choose a branch, or enter the new code.':'The code has changed. Enter the new one.')};
 const doc=p=>({get:async()=>({exists:true}),
   update:async patch=>{const g=gen;try{const d=await call('simpan',{path:p,patch});if(g===gen)store([[p,d]])}catch(e){if(g!==gen)return;if(/KOD/.test(e.message))keluar();throw{code:/AKSES|DATA|KOD/.test(e.message)?'invalid_argument':'unavailable'}}},
   onSnapshot:f=>{subs.push(ch=>ch.includes(p)&&f(snap(p)));if(ready)setTimeout(()=>f(snap(p)));return()=>{}}});
@@ -165,8 +170,8 @@ window.GAS.in=new Promise(ok=>{
   document.getElementById('kod-m').onclick=()=>{const on=document.getElementById('kod-f').hidden;showM(on);if(on)inp.focus()};
   for(const x of box.querySelectorAll('[data-kod]'))x.onclick=()=>{kod=x.dataset.kod;tryIn()};
   // Branches open without a code, so their button only changes branch.
-  const OUT=()=>mgr?'Sign out':'Change branch';
-  const out=document.createElement('button');out.id='keluar';out.textContent='Change branch';out.style.marginLeft='auto';out.onclick=()=>{if(window.GAS.unsaved()&&!out.dataset.sure){out.dataset.sure=1;out.textContent='Leave without saving';setTimeout(()=>{delete out.dataset.sure;out.textContent=OUT()},5000);return}delete out.dataset.sure;out.textContent=OUT();ls('me','');keepQ=false;window.GAS.drop();lock('')};head.append(out);
+  const OUT=()=>mgr||!OPEN?'Sign out':'Change branch';
+  const out=document.createElement('button');out.id='keluar';out.textContent=OUT();out.style.marginLeft='auto';out.onclick=()=>{if(window.GAS.unsaved()&&!out.dataset.sure){out.dataset.sure=1;out.textContent='Leave without saving';setTimeout(()=>{delete out.dataset.sure;out.textContent=OUT()},5000);return}delete out.dataset.sure;out.textContent=OUT();ls('me','');keepQ=false;window.GAS.drop();lock('')};head.append(out);
   kod?tryIn():ask();
 });
 setInterval(()=>{if(!document.hidden&&kod&&ready)quiet()},45000);
@@ -187,7 +192,7 @@ const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStor
 const GAS=!!window.GAS;let PG='home';
 let db,cfg,emails={},T={},edit=false,now=L.today();
 const E=new Map(),months=new Map(),weeks=new Map();
-const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',rp:'w',rm:now.slice(0,7),ry:now.slice(0,4),cm:now.slice(0,7),cb:'',g:''};
+const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',rp:'w',rm:now.slice(0,7),ry:now.slice(0,4),cm:now.slice(0,7),cb:'',g:'',hb:''};
 const get=(d,b)=>E.get(L.key(d,b));
 const nm=id=>cfg.staff.find(s=>s.id===id)?.name||id;
 const bn=id=>cfg.branches.find(b=>b.id===id)?.name||id;
@@ -268,16 +273,16 @@ doc:'<path d="M88 26h66v104H88z" fill="var(--q)"/><path d="M46 12h58l22 22v98H46
 const GP={Attendance:'badge',Sales:'till',Marketing:'phone',Live:'live',Broadcast:'horn',Customer:'bag'},TC=[['#D3C4FA','#2E2645','#9E84E3','#FFE08A','#93D9C5'],['#FFE8A6','#2E2645','#B7A1F0','#B7A1F0','#F9B8AE'],['#BFEBDD','#2E2645','#B7A1F0','#B7A1F0','#FFE08A'],['#FFCFD8','#2E2645','#B7A1F0','#B7A1F0','#FFE08A']];
 const folder=(i,pic,name,data,done,all,text,flag)=>{const c=TC[i%4];return `<button class="fo" ${data} style="--c:${c[0]};--f:${c[1]};--b:${c[2]};--p:${c[3]};--q:${c[4]}"><span class="pp"></span><span class="no">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 200 140" aria-hidden="true">${PIC[pic]}</svg><strong>${esc(name)}</strong><span class="bar"><i style="width:${all?done/all*100:0}%"></i></span><small>${esc(text)}</small>${flag?`<em>${esc(flag)}</em>`:''}</button>`};
 function vHome(){
-  const ok=[now,L.add(now,-7)].every(d=>months.get(L.month(d))?.ready),miss=L.boxes(cfg,get,L.add(now,-7),L.add(now,-1),now).filter(x=>!x.ok),many=cfg.branches.length>1;
+  const ok=[now,L.add(now,-7)].every(d=>months.get(L.month(d))?.ready),miss=L.boxes(cfg,get,L.add(now,-7),L.add(now,-1),now).filter(x=>!x.ok),many=cfg.branches.length>1&&!S.hb;
   const prog=(b,g)=>{const e=get(now,b),l=L.fieldsOf(cfg,b).filter(f=>f.freq==='daily'&&(!g||areaOf(f.group)===g)&&L.present(cfg,f,e).length);return[l.filter(f=>!L.blank(L.val(e,f))).length,l.length]};
   const late=n=>n?n+' still empty':'';
   let h;
   if(!ok)h='<p>Loading folders</p>';
   else if(many)h=cfg.branches.map((b,i)=>{const[d,n]=prog(b.id);return folder(i,['rack','shop','bag','fold'][i%4],b.name,`data-fb="${esc(b.id)}"`,d,n,n?`${d} of ${n} filled in today`:'Nobody working today',late(miss.filter(x=>x.b===b.id).length))}).join('');
-  else{const b=cfg.branches[0].id,t=L.team(cfg,b),e=get(now,b),w=t.filter(s=>!L.AWAY[e?.att?.[s.id]]).length;
-    h=['Attendance',...areas(b)].map((g,i)=>{const att=g==='Attendance',[d,n]=att?[w,t.length]:prog(b,g);return folder(i,GP[g]||'doc',g,`data-fg="${esc(g)}"`,d,n,att?`${w} of ${n} working today`:n?`${d} of ${n} filled in today`:'Fill in when there is any',att?'':late(miss.filter(x=>areaOf(x.f.group)===g).length))}).join('')}
-  const m=now.slice(0,7),mgr=!GAS||edit,tl=[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],...(many?[['leave','Attendance','Who is working and who is away']]:[]),...(mgr?[['target','Staff targets','Sales target for each person'],['laporan','Reports',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
-  h=`<section class="first"><h1>Daily report</h1><p>${L.hari(now)} ${L.short(now)} ${now.slice(0,4)}. ${many?'Open a branch to fill in today’s report.':'Open a folder to fill in that part of today’s report.'}${ok&&miss.length?' The white tags count boxes still empty from the last 7 days.':''}</p><div class="fs">${h}</div><div class="go">${tl.map(x=>`<button data-pg="${x[0]}">${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div></section>`;
+  else{const b=S.hb||cfg.branches[0].id,t=L.team(cfg,b),e=get(now,b),w=t.filter(s=>!L.AWAY[e?.att?.[s.id]]).length;
+    h=['Attendance',...areas(b)].map((g,i)=>{const att=g==='Attendance',[d,n]=att?[w,t.length]:prog(b,g);return folder(i,GP[g]||'doc',g,`data-fg="${esc(g)}"`,d,n,att?`${w} of ${n} working today`:n?`${d} of ${n} filled in today`:'Fill in when there is any',att?'':late(miss.filter(x=>x.b===b&&areaOf(x.f.group)===g).length))}).join('')}
+  const m=now.slice(0,7),mgr=!GAS||edit,tl=S.hb?[]:[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],...(many?[['leave','Attendance','Who is working and who is away']]:[]),...(mgr&&!S.hb?[['target','Staff targets','Sales target for each person'],['laporan','Reports',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
+  h=`<section class="first"><h1>${S.hb?esc(bn(S.hb)):'Daily report'}</h1>${S.hb?'<p><button data-hb="">&larr; All branches</button></p>':''}<p>${L.hari(now)} ${L.short(now)} ${now.slice(0,4)}. ${many?'Open a branch to fill in today’s report.':'Open a folder to fill in that part of today’s report.'}${ok&&miss.some(x=>!S.hb||x.b===S.hb)?' The white tags count boxes still empty from the last 7 days.':''}</p><div class="fs">${h}</div>${tl.length?`<div class="go">${tl.map(x=>`<button data-pg="${x[0]}">${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div>`:''}</section>`;
   if(V._h!==h||!V.querySelector('.fs')){V.innerHTML=h;V._h=h}
 }
 
@@ -584,7 +589,7 @@ function onSet(i){
 /* Events */
 const page=()=>GAS?PG:['home','isi','semak','leave','target','laporan','tetapan'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const go=p=>{if(!GAS)return void(location.hash=p);PG=p;draw();scrollTo(0,0)};
-if(GAS)$('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();S.g='';go(a.hash.slice(1))}});
+if(GAS)$('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();S.g='';if(page()==='home'||a.hash!=='#home')S.hb='';go(a.hash.slice(1))}});
 function draw(){
   if(!cfg)return;const p=page();for(const a of $('#nav').children){const on=a.hash==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   $('#hm').hidden=p==='home';$('#hi').hidden=p!=='home';$('#hi').textContent='Hello, '+(who(S.me)||(cfg.branches.length>1?'team':cfg.branches[0].name+' team'));
@@ -617,9 +622,10 @@ V.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(x.rp){S.rp=x.rp;draw();V.querySelector(`[data-rp="${x.rp}"]`).focus()}
   else if(x.mv){if(S.rp==='y')S.ry=String(+S.ry+ +x.mv);else S.rm=mAdd(S.rm,+x.mv);draw()}
   else if(x.w){S.w=L.add(S.w,+x.w);draw()}
-  else if(x.fb){S.g='';S.b=x.fb;keep('b',S.b);S.d=now;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
-  else if(x.fg==='Attendance'){S.cm=now.slice(0,7);go('leave')}
-  else if(x.fg){S.d=now;S.mine=false;S.g=x.fg;go('isi')}
+  else if(x.fb){S.g='';S.hb=S.b=x.fb;keep('b',S.b);S.d=now;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('home')}
+  else if(x.hb!==undefined){S.hb='';go('home')}
+  else if(x.fg==='Attendance'){S.cm=now.slice(0,7);S.cb=S.hb;go('leave')}
+  else if(x.fg){if(S.hb)S.b=S.hb;S.d=now;S.mine=false;S.g=x.fg;go('isi')}
   else if(x.ar!==undefined){S.g=x.ar;draw();V.querySelector(`[data-ar="${x.ar}"]`).focus()}
   else if(x.pg)go(x.pg);
   else if(x.go){S.g='';S.d=x.go;S.b=x.b;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
@@ -662,7 +668,7 @@ if(GAS){
   window.GAS.restart=kept=>{
     if(!kept)window.GAS.drop();
     for(const o of months.values())clearTimeout(o.t);
-    clearTimeout(rt);cfg=undefined;emails={};T={};E.clear();months.clear();weeks.clear();PG='home';S.g='';
+    clearTimeout(rt);cfg=undefined;emails={};T={};E.clear();months.clear();weeks.clear();PG='home';S.g=S.hb='';
     Object.assign(S,{me:keep('me')||'',mine:false,cb:'',d:now});if($('#dlg').open)$('#dlg').close();
     say('');V.innerHTML='<section class="first"><h1>Loading report</h1></section>';scrollTo(0,0);
     boot().then(()=>{if(Qd.size)flush()});
