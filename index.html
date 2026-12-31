@@ -326,7 +326,7 @@ function patchIsi(all){
     const el=V.querySelector(`[data-box="${CSS.escape(f.id)}"]`);if(!el)continue;
     const v=L.val(get(slot(f),S.b),f),st=el.querySelector('.st');
     if(f.type==='live'){for(const i of el.querySelectorAll('input')){if(i===act||i.dataset.dirty)continue;if(i.dataset.none)i.checked=!!v?.none;else if(i.dataset.i==='2'){const n=v?.rows?.[i.dataset.s]?.[2];i.value=typeof n==='number'?'RM '+n.toFixed(2):''}else i.value=i.dataset.note?v?.note||'':v?.rows?.[i.dataset.s]?.[+i.dataset.i]||''}for(const p of el.querySelectorAll('[data-row]')){const w=v?.rows?.[p.dataset.row];p.hidden=!(w&&(w[0]||w[1]||typeof w[2]==='number')||openL.has(okey(f.id,p.dataset.row))||p.contains(act)||p.querySelector('[data-dirty]'))}
-      const ad=el.querySelector('.add'),left=[...el.querySelectorAll('[data-row][hidden]')].map(p=>p.dataset.row),h='<option value="">+ Add live</option>'+left.map(i=>`<option value="${esc(i)}">${esc(nm(i))}</option>`).join('');ad.hidden=!left.length;if(ad!==act&&ad._h!==h){ad.innerHTML=h;ad._h=h}
+      const ad=el.querySelector('.add'),left=[...el.querySelectorAll('[data-row][hidden]')].map(p=>p.dataset.row).filter(i=>L.ownersOf(cfg,f).includes(i)),h='<option value="">+ Add live</option>'+left.map(i=>`<option value="${esc(i)}">${esc(nm(i))}</option>`).join('');ad.hidden=!left.length;if(ad!==act&&ad._h!==h){ad.innerHTML=h;ad._h=h}
       const t=liveRm(v);el.querySelector('.ls').textContent=t?'Sales from this live: '+rm(t,2):''}
     else{const i=el.querySelector('input');if(i!==act&&!i.dataset.bad)i.value=L.blank(v)?'':f.type==='rm'?L.num(v).toFixed(2):v}
     const must=f.freq==='daily'&&L.present(cfg,f,e).length>0,b=L.blank(v);
