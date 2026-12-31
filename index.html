@@ -79,7 +79,8 @@ input,select,textarea{border-radius:16px;border-color:#857d99;padding-inline:14p
 .lv{border-radius:20px;padding:14px}.track{background:var(--paper);border-radius:99px}.track i{border-radius:99px}.cell .track{overflow:hidden}
 .bars button,.bars button:not(.chip):hover:enabled{border-radius:0}.grid button{border-radius:14px}.grid td{border:0}
 .cal{border:0;gap:6px}.cal .dn{border:0;padding:4px 10px}.day,.day.off{border:0;border-radius:20px;padding:8px;background:var(--soft)}.day.off{opacity:.45}.day .top button{border-radius:50%}.day.now .top span{border-radius:99px;padding:0 9px}.chip{border-radius:14px;padding:7px 10px}
-@media(max-width:760px){.cal{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.day{padding:12px}}
+/* Phone: the whole month stays visible. Tap a day for names and status. */
+@media(max-width:760px){.cal{display:grid;gap:4px}.cal .dn{display:block;padding:2px 0;text-align:center;font-size:12px}.day.off,.day.empty{display:block}.day,.day.off{position:relative;min-height:58px;padding:4px 2px;border-radius:12px;text-align:center}.day .wd,.day .on,.chip small{display:none}.day .top{display:block}.day .top button{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;color:transparent;background:none}.chip{display:block;width:100%;min-height:0;margin:2px 0 0;padding:2px;font-size:12px;line-height:1.3;border-radius:6px;overflow:hidden;white-space:nowrap;text-align:center;pointer-events:none}}
 dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px}
 .fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;margin-top:14px}
 .fo,.fo:not(.chip):hover:enabled{position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;min-height:310px;padding:52px 20px 20px;border:0;border-radius:28px;background:none;color:var(--f);text-align:left;font-weight:400}
@@ -93,7 +94,7 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 .go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin-top:28px}.go button{border:0;background:var(--soft);border-radius:24px;padding:16px 20px;text-align:left;font-size:17px;min-height:84px}.go button:nth-child(4n+1),.go button:nth-child(4n+1):not(.chip):hover:enabled{background:#FFE3E8}.go button:nth-child(4n+2),.go button:nth-child(4n+2):not(.chip):hover:enabled{background:#DDF5EC}.go button:nth-child(4n+3),.go button:nth-child(4n+3):not(.chip):hover:enabled{background:#FFF3CF}.go button:hover{text-decoration:underline;text-underline-offset:4px}.go small{display:block;font-weight:400}
 @media(max-width:960px){.fs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fs{gap:18px 12px}.fo,.fo:not(.chip):hover:enabled{min-height:0;padding:46px 14px 16px}.fo::after{top:28px}.fo .no{left:14px;top:5px}.fo em{padding-inline:10px;font-size:12.5px}}
 /* Cards by group: Fill in report and Weekly report */
-.cols{display:flex;align-items:flex-start;gap:16px;margin-top:16px}.cols>div{flex:1 1 0;display:grid;gap:16px}
+.ar{margin-top:14px}.ar [aria-pressed=true]{background:var(--sun);border-color:var(--sun)}.cols{display:flex;align-items:flex-start;gap:16px;margin-top:16px}.cols>div{flex:1 1 0;display:grid;gap:16px}
 .cd{margin:0;background:var(--paper);border:1.5px solid var(--line);padding:20px}.cd.full{background:#DDF5EC;border-color:#DDF5EC}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.ch h2{margin:0}.tag{flex:none;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft)}.tag.left{background:var(--pink);color:var(--ink)}.full .tag{background:var(--main);color:var(--ink)}
 .cd .boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.cd .box{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:12px}.cd .box.wide{display:block;grid-row:auto}.cd .box>label{align-self:end;margin-bottom:3px}.cd .box .st{flex:none}.cd .box label{font-size:14px;line-height:1.3;font-weight:600}.cd .box .h{font-size:13px;line-height:1.3;min-height:17px;margin-top:3px}.cd .box input[data-f]{font-size:19px;font-weight:600}.cd .box input[data-f]::placeholder{font-weight:400;font-size:16px}
@@ -112,7 +113,7 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 .cd .lv .p{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}.lv .p>b{align-self:center}.lv .p>button{justify-self:end;width:44px;padding:0;border:0;font-size:22px;color:var(--mute)}.cd .lv .p label{font-size:13px;font-weight:400;color:var(--mute)}.lv .p input{color:var(--ink);font-size:16px;margin-top:2px}.lv .rl{grid-column:1/-1}.lv .add{width:auto;min-width:150px;border-radius:99px;background:var(--main);border-color:var(--main);font-weight:600;margin-bottom:6px;cursor:pointer}
 .ls{margin:8px 0 0;font-weight:600}.ls:empty{display:none}
 </style></head><body>
-<header><a id="hm" class="pill" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a><p id="hi"></p><nav id="nav" aria-label="Main menu"><a href="#home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#isi" title="Fill in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3"/></svg><span>Fill in</span></a><a href="#semak" title="Empty boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16v.2"/></svg><span>Empty boxes</span></a><a href="#leave" title="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Leave</span></a><a href="#target" title="Staff targets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.1"/></svg><span>Staff targets</span></a><a href="#laporan" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/></svg><span>Reports</span></a><a href="#tetapan" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav></header>
+<header><a id="hm" class="pill" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a><p id="hi"></p><nav id="nav" aria-label="Main menu"><a href="#home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#isi" title="Fill in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3"/></svg><span>Fill in</span></a><a href="#semak" title="Empty boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16v.2"/></svg><span>Empty boxes</span></a><a href="#leave" title="Attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Attendance</span></a><a href="#target" title="Staff targets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.1"/></svg><span>Staff targets</span></a><a href="#laporan" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/></svg><span>Reports</span></a><a href="#tetapan" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav></header>
 <div id="msg" role="status"></div>
 <main id="view"><section class="first"><h1>Loading report</h1><p class="mute">One moment.</p></section></main>
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
@@ -186,7 +187,7 @@ const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStor
 const GAS=!!window.GAS;let PG='home';
 let db,cfg,emails={},T={},edit=false,now=L.today();
 const E=new Map(),months=new Map(),weeks=new Map();
-const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',rp:'w',rm:now.slice(0,7),ry:now.slice(0,4),cm:now.slice(0,7),cb:''};
+const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',rp:'w',rm:now.slice(0,7),ry:now.slice(0,4),cm:now.slice(0,7),cb:'',g:''};
 const get=(d,b)=>E.get(L.key(d,b));
 const nm=id=>cfg.staff.find(s=>s.id===id)?.name||id;
 const bn=id=>cfg.branches.find(b=>b.id===id)?.name||id;
@@ -247,6 +248,11 @@ function saveEntry(d,b,patch){
 }
 let cfgT,cfgDirty=false;function saveCfg(){clearTimeout(cfgT);cfgDirty=true;state('Saving');cfgT=setTimeout(()=>{cfgDirty=false;put('config/main',JSON.parse(JSON.stringify(cfg)),{})},600)}
 
+/* Folders: which cards each one opens. Attendance opens the calendar page. */
+const AREA={Sales:['Sales','Quotations and invoices','Customer'],Marketing:['Content','Broadcast'],Live:['Live']};
+const areaOf=g=>Object.keys(AREA).find(a=>AREA[a].includes(g))||'Other';
+const areas=b=>{const u=new Set(L.fieldsOf(cfg,b).map(f=>areaOf(f.group)));return[...Object.keys(AREA),'Other'].filter(a=>u.has(a))};
+
 /* Home: one folder per branch, or per part of the report for a single branch */
 const PIC={
 rack:'<path d="M30 132V22h140v110M18 132h26M156 132h26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M48 34l12-8 12 8 14 14-8 10-4-4v52H46V54l-4 4-8-10z" fill="#fff"/><path d="M92 34h22l6 26 10 48H76l10-48z" fill="var(--p)"/><path d="M134 34l10-8 10 8 12 14-7 9-3-3v44h-28V54l-3 3-7-9z" fill="var(--q)"/>',
@@ -259,18 +265,18 @@ live:'<path d="M100 96v36M100 116l-26 18M100 116l26 18" stroke="#2E2645" stroke-
 horn:'<path d="M58 54l80-34v88L58 78z" fill="#fff"/><path d="M34 54h28v26H34q-8 0-8-8V62q0-8 8-8z" fill="var(--p)"/><path d="M50 80h22l8 42H60z" fill="#2E2645"/><path d="M138 16h9v96h-9z" fill="var(--q)"/><path d="M160 42l16-9M162 64h20M160 86l16 9" stroke="#2E2645" stroke-width="5" stroke-linecap="round"/>',
 badge:'<path d="M78 4l22 34 22-34" fill="none" stroke="var(--p)" stroke-width="9"/><rect x="56" y="34" width="88" height="100" rx="12" fill="#fff"/><path d="M90 42h20" stroke="#2E2645" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="72" r="14" fill="var(--q)"/><path d="M74 110q3-20 26-20t26 20z" fill="var(--q)"/><path d="M80 122h40" stroke="#2E2645" stroke-width="5" stroke-linecap="round"/>',
 doc:'<path d="M88 26h66v104H88z" fill="var(--q)"/><path d="M46 12h58l22 22v98H46z" fill="#fff"/><path d="M104 12v22h22z" fill="#2E2645"/><path d="M62 54h46M62 70h46M62 86h30" stroke="var(--q)" stroke-width="6" stroke-linecap="round"/><path d="M64 110l9 9 17-20" fill="none" stroke="var(--p)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'};
-const GP={Attendance:'badge',Sales:'till',Content:'phone',Live:'live',Broadcast:'horn',Customer:'bag'},TC=[['#D3C4FA','#2E2645','#9E84E3','#FFE08A','#93D9C5'],['#FFE8A6','#2E2645','#B7A1F0','#B7A1F0','#F9B8AE'],['#BFEBDD','#2E2645','#B7A1F0','#B7A1F0','#FFE08A'],['#FFCFD8','#2E2645','#B7A1F0','#B7A1F0','#FFE08A']];
+const GP={Attendance:'badge',Sales:'till',Marketing:'phone',Live:'live',Broadcast:'horn',Customer:'bag'},TC=[['#D3C4FA','#2E2645','#9E84E3','#FFE08A','#93D9C5'],['#FFE8A6','#2E2645','#B7A1F0','#B7A1F0','#F9B8AE'],['#BFEBDD','#2E2645','#B7A1F0','#B7A1F0','#FFE08A'],['#FFCFD8','#2E2645','#B7A1F0','#B7A1F0','#FFE08A']];
 const folder=(i,pic,name,data,done,all,text,flag)=>{const c=TC[i%4];return `<button class="fo" ${data} style="--c:${c[0]};--f:${c[1]};--b:${c[2]};--p:${c[3]};--q:${c[4]}"><span class="pp"></span><span class="no">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 200 140" aria-hidden="true">${PIC[pic]}</svg><strong>${esc(name)}</strong><span class="bar"><i style="width:${all?done/all*100:0}%"></i></span><small>${esc(text)}</small>${flag?`<em>${esc(flag)}</em>`:''}</button>`};
 function vHome(){
   const ok=[now,L.add(now,-7)].every(d=>months.get(L.month(d))?.ready),miss=L.boxes(cfg,get,L.add(now,-7),L.add(now,-1),now).filter(x=>!x.ok),many=cfg.branches.length>1;
-  const prog=(b,g)=>{const e=get(now,b),l=L.fieldsOf(cfg,b).filter(f=>f.freq==='daily'&&(!g||f.group===g)&&L.present(cfg,f,e).length);return[l.filter(f=>!L.blank(L.val(e,f))).length,l.length]};
+  const prog=(b,g)=>{const e=get(now,b),l=L.fieldsOf(cfg,b).filter(f=>f.freq==='daily'&&(!g||areaOf(f.group)===g)&&L.present(cfg,f,e).length);return[l.filter(f=>!L.blank(L.val(e,f))).length,l.length]};
   const late=n=>n?n+' still empty':'';
   let h;
   if(!ok)h='<p>Loading folders</p>';
   else if(many)h=cfg.branches.map((b,i)=>{const[d,n]=prog(b.id);return folder(i,['rack','shop','bag','fold'][i%4],b.name,`data-fb="${esc(b.id)}"`,d,n,n?`${d} of ${n} filled in today`:'Nobody working today',late(miss.filter(x=>x.b===b.id).length))}).join('');
   else{const b=cfg.branches[0].id,t=L.team(cfg,b),e=get(now,b),w=t.filter(s=>!L.AWAY[e?.att?.[s.id]]).length;
-    h=['Attendance',...new Set(L.fieldsOf(cfg,b).map(f=>f.group))].map((g,i)=>{const att=g==='Attendance',[d,n]=att?[w,t.length]:prog(b,g);return folder(i,GP[g]||'doc',g,`data-fg="${esc(g)}"`,d,n,att?`${w} of ${n} working today`:n?`${d} of ${n} filled in today`:'Fill in when there is any',att?'':late(miss.filter(x=>x.f.group===g).length))}).join('')}
-  const m=now.slice(0,7),mgr=!GAS||edit,tl=[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],['leave','Leave calendar','Who is working and who is away'],...(mgr?[['target','Staff targets','Sales target for each person'],['laporan','Reports',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
+    h=['Attendance',...areas(b)].map((g,i)=>{const att=g==='Attendance',[d,n]=att?[w,t.length]:prog(b,g);return folder(i,GP[g]||'doc',g,`data-fg="${esc(g)}"`,d,n,att?`${w} of ${n} working today`:n?`${d} of ${n} filled in today`:'Fill in when there is any',att?'':late(miss.filter(x=>areaOf(x.f.group)===g).length))}).join('')}
+  const m=now.slice(0,7),mgr=!GAS||edit,tl=[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],...(many?[['leave','Attendance','Who is working and who is away']]:[]),...(mgr?[['target','Staff targets','Sales target for each person'],['laporan','Reports',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
   h=`<section class="first"><h1>Daily report</h1><p>${L.hari(now)} ${L.short(now)} ${now.slice(0,4)}. ${many?'Open a branch to fill in today’s report.':'Open a folder to fill in that part of today’s report.'}${ok&&miss.length?' The white tags count boxes still empty from the last 7 days.':''}</p><div class="fs">${h}</div><div class="go">${tl.map(x=>`<button data-pg="${x[0]}">${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div></section>`;
   if(V._h!==h||!V.querySelector('.fs')){V.innerHTML=h;V._h=h}
 }
@@ -278,11 +284,11 @@ function vHome(){
 /* Fill in report */
 const ro=()=>S.mine&&S.me;
 // Month-end boxes show only on the last day of the month.
-function formFields(){return L.fieldsOf(cfg,S.b).filter(f=>(f.freq!=='monthly'||S.d===L.monthEnd(L.month(S.d)))&&(!ro()||L.ownersOf(cfg,f).includes(S.me)))}
+function formFields(){return L.fieldsOf(cfg,S.b).filter(f=>(f.freq!=='monthly'||S.d===L.monthEnd(L.month(S.d)))&&(!S.g||areaOf(f.group)===S.g)&&(!ro()||L.ownersOf(cfg,f).includes(S.me)))}
 const slot=f=>f.freq==='monthly'?L.monthEnd(L.month(S.d)):S.d;
 const ring=(p,t,id,z,c)=>`<svg class="ring"${id?` id="${id}"`:''} role="img" aria-label="${esc(t||Math.round(p*100)+'%')}" width="${z}" height="${z}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="#EDE6FB" stroke-width="12"/><circle cx="50" cy="50" r="41" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${Math.min(1,p)*257.6} 258" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle">${esc(t)}</text></svg>`;
 const ncol=()=>innerWidth>=1060?3:innerWidth>=700?2:1;
-addEventListener('resize',()=>{if(cfg&&page()==='isi'&&V._c!==ncol()&&!V.contains(document.activeElement))vIsi()});
+addEventListener('resize',()=>{if(cfg&&page()==='isi'&&V._n!==ncol()&&!V.contains(document.activeElement))vIsi()});
 // How many required boxes of a group are still empty on this day.
 const gLeft=(fs,e)=>{const q=fs.filter(f=>f.freq==='daily'&&L.present(cfg,f,e).length);return[q.filter(f=>L.blank(L.val(e,f))).length,q.length]};
 // Sales: required boxes first, then one row for each person, then the boxes filled in now and then.
@@ -299,23 +305,25 @@ function parts(fs){
 function cards(t,e){
   const F0=formFields(),gs=[...new Set(F0.map(f=>f.group))].map(g=>{const fs=F0.filter(f=>f.group===g),[l,q]=gLeft(fs,e);
     return{k:l?0:q?2:1,z:90+fs.reduce((n,f)=>n+(f.type==='live'?210:own(f)?27:46),g==='Sales'?150:0),h:`<section class="cd" data-g="${esc(g)}"><div class="ch"><h2>${esc(g)}</h2><span class="tag"></span></div><div class="boxes">${g==='Sales'?parts(fs):fs.map(box).join('')}</div>${g==='Sales'?'<p style="margin:14px 0 0"><b id="tot"></b></p>':''}</section>`}});
-  gs.push({k:1.5,z:90+38*t.length,h:`<section class="cd" data-at="1"><div class="ch"><h2>Attendance</h2><span class="tag"></span></div><div class="att">${t.map(s=>`<div><label for="a-${esc(s.id)}">${esc(s.name)}</label><select id="a-${esc(s.id)}" data-att="${esc(s.id)}"${lockAL(e?.att?.[s.id])?' disabled':''}>${attOpts(e?.att?.[s.id])}</select></div>`).join('')}</div></section>`});
+  if(!S.g)gs.push({k:1.5,z:90+38*t.length,h:`<section class="cd" data-at="1"><div class="ch"><h2>Attendance</h2><span class="tag"></span></div><div class="att">${t.map(s=>`<div><label for="a-${esc(s.id)}">${esc(s.name)}</label><select id="a-${esc(s.id)}" data-att="${esc(s.id)}"${lockAL(e?.att?.[s.id])?' disabled':''}>${attOpts(e?.att?.[s.id])}</select></div>`).join('')}</div></section>`});
+  V._c=Math.max(1,Math.min(V._c,gs.length));
   const C=Array.from({length:V._c},()=>({z:0,h:''}));
   for(const g of gs.sort((x,y)=>x.k-y.k)){const c=C.reduce((m,x)=>x.z<m.z?x:m);c.z+=g.z;c.h+=g.h}
   return C.map(c=>`<div>${c.h}</div>`).join('');
 }
 function vIsi(){
   const t=L.team(cfg,S.b),e0=get(S.d,S.b);
-  V._c=ncol();V._r=!!months.get(L.month(S.d))?.ready;
+  if(S.g&&!areas(S.b).includes(S.g))S.g='';
+  V._c=V._n=ncol();V._r=!!months.get(L.month(S.d))?.ready;
   V.innerHTML=`<section class="first"><div class="hd">${ring(0,'','rg',92,'var(--bar)')}<div><h1 id="ttl"></h1><p id="sub"></p></div></div>
   <div class="row"><label>Branch<select id="f-b">${cfg.branches.map(b=>`<option value="${esc(b.id)}"${b.id===S.b?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
   <label>My name<select id="f-me"><option value="">Choose name</option>${t.map(s=>`<option value="${esc(s.id)}"${s.id===S.me?' selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
   <label style="flex-basis:270px">Date<span class="step"><button id="f-p" aria-label="Previous day">&larr;</button><input id="f-d" type="date" value="${S.d}"><button id="f-n" aria-label="Next day">&rarr;</button></span></label>
   <button id="f-m" aria-pressed="${!!ro()}"${S.me?'':' disabled'}>${ro()?'Show all boxes':'Only my boxes'}</button>
-  <span id="state" class="mute sm" role="status"></span></div></section>
-  <div class="cols">${cards(t,e0)}</div>`;
+  <span id="state" class="mute sm" role="status"></span></div>
+  <div class="row ar" role="group" aria-label="Part of the report">${['',...areas(S.b)].map(a=>`<button data-ar="${a}" aria-pressed="${S.g===a}">${a||'Everything'}</button>`).join('')}</div></section>
+  ${(h=>`<div class="cols" style="max-width:${V._c*(V._c<2?560:480)}px">${h}</div>`)(cards(t,e0))}`;
   patchIsi(true);
-  if(goG){const g=goG;goG='';setTimeout(()=>[...V.querySelectorAll('h2')].find(h=>h.textContent===g)?.closest('section').scrollIntoView({block:'start'}),80)}
 }
 // People added to a live but with nothing typed yet, for this visit only.
 const openL=new Set(),okey=(f,s)=>[S.d,S.b,f,s].join('|');
@@ -341,7 +349,7 @@ function patchIsi(all){
   }
   for(const i of V.querySelectorAll('[data-att]'))if(i!==act){const a=e?.att?.[i.dataset.att]||'';if(i.value!==a){i.innerHTML=attOpts(a);i.value=a}i.disabled=lockAL(a)}
   const req=fs.filter(f=>f.freq==='daily'&&L.present(cfg,f,e).length),left=req.filter(f=>L.blank(L.val(e,f))).length;
-  $('#ttl').textContent=!months.get(L.month(S.d))?.ready?'Loading report':left?left+(left===1?' box left':' boxes left'):'All done';
+  $('#ttl').textContent=!months.get(L.month(S.d))?.ready?'Loading report':(S.g?S.g+': ':'')+(left?left+(left===1?' box left':' boxes left'):req.length||!S.g?S.g?'all done':'All done':'nothing required today');
   $('#sub').textContent=`${bn(S.b)}, ${L.hari(S.d)} ${L.short(S.d)} ${S.d.slice(0,4)}. ${req.length-left} of ${req.length} required boxes filled in. No sales or customers? Enter 0. Finished cards turn green.`;
   for(const c of V.querySelectorAll('.cd[data-g]')){const[l,q]=gLeft(fs.filter(f=>f.group===c.dataset.g),e),x=c.querySelector('.tag'),due=S.d<now;x.textContent=!q?'If any':l?l+' left':'Done';x.className='tag'+(l&&due?' left':'');c.classList.toggle('full',!!q&&!l)}
   const at=V.querySelector('[data-at] .tag');if(at){const T=L.team(cfg,S.b);at.textContent=T.filter(x=>!L.isAway(e,x.id)).length+' of '+T.length+' working'}
@@ -402,7 +410,7 @@ const span=ds=>L.hari(ds[0])+' '+L.short(ds[0])+(ds.length>1?' to '+L.hari(ds[ds
 function vLeave(){
   const m=S.cm,a=m+'-01',z=L.monthEnd(m),b=S.cb,many=cfg.branches.length>1,all=crew(b),days=L.range(a,z),lead=(L.D(a).getUTCDay()+6)%7,rq=requests();
   const tn=b||!many?crew(b||cfg.branches[0].id):null,cnt=(s,f)=>days.filter(d=>f(attOf(s,d))).length,away=all.filter(s=>L.AWAY[attOf(s,now)]);
-  V.innerHTML=`<section class="first"><h1>${esc(L.bulan(m))}</h1><p>Today: ${all.length-away.length} of ${all.length} working${away.length?`. Away: ${esc(away.map(s=>s.name+' ('+LV[attOf(s,now)]+')').join(', '))}`:''}. Click a day to see everyone and change their status.</p>
+  V.innerHTML=`<section class="first"><h1>Attendance</h1><p>Today: ${all.length-away.length} of ${all.length} working${away.length?`. Away: ${esc(away.map(s=>s.name+' ('+LV[attOf(s,now)]+')').join(', '))}`:''}. </p>${tn?`<div class="cd" style="margin:16px 0 28px;max-width:760px;border-radius:28px"><h2 style="margin:0 0 12px">Today, ${L.hari(now)} ${L.short(now)}</h2><div class="att">${tn.map(s=>{const k=attOf(s,now);return `<div><label for="td-${esc(s.id)}">${esc(s.name)}</label><select id="td-${esc(s.id)}" data-td="${esc(s.id)}"${lockAL(k)?' disabled':''}>${attOpts(k)}</select></div>`}).join('')}</div></div>`:''}<h2>${esc(L.bulan(m))}</h2><p>Click a day to see everyone and change their status.${tn?'':' Choose a branch to fill in today’s attendance.'}</p>
   <div class="row"><button data-cm="-1" aria-label="Previous month">&larr;</button><button data-cm="0">This month</button><button data-cm="1" aria-label="Next month">&rarr;</button>${many?`<label>Branch<select id="c-b"><option value="">All branches</option>${cfg.branches.map(x=>`<option value="${esc(x.id)}"${x.id===b?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<button class="k" id="lv-add">Add leave</button><span id="state" class="mute sm" role="status"></span></div></section>
   ${rq.length?`<section><h2>${rq.length} annual leave ${rq.length===1?'request':'requests'} waiting for approval</h2>${rq.map((x,i)=>`<div class="plan"><div><b>${esc(x.s.name)}</b> <span class="mute sm">${esc(bn(x.s.branch))}</span><br>${esc(span(x.ds))}</div>${canAL()?`<div class="row" style="flex-wrap:nowrap"><button class="k" data-rq="al" data-s="${esc(x.s.id)}" data-a="${x.ds[0]}" data-z="${x.ds[x.ds.length-1]}">Approve</button><button data-rq="" data-s="${esc(x.s.id)}" data-a="${x.ds[0]}" data-z="${x.ds[x.ds.length-1]}">Decline</button></div>`:'<span class="mute sm">Waiting for manager</span>'}</div>`).join('')}</section>`:''}
   <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dn">${d}</div>`).join('')}${'<div class="day off"></div>'.repeat(lead)}${days.map(d=>{
@@ -575,21 +583,21 @@ function onSet(i){
 
 /* Events */
 const page=()=>GAS?PG:['home','isi','semak','leave','target','laporan','tetapan'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
-let goG='';
 const go=p=>{if(!GAS)return void(location.hash=p);PG=p;draw();scrollTo(0,0)};
-if(GAS)$('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.hash.slice(1))}});
+if(GAS)$('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();S.g='';go(a.hash.slice(1))}});
 function draw(){
   if(!cfg)return;const p=page();for(const a of $('#nav').children){const on=a.hash==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   $('#hm').hidden=p==='home';$('#hi').hidden=p!=='home';$('#hi').textContent='Hello, '+(who(S.me)||(cfg.branches.length>1?'team':cfg.branches[0].name+' team'));
   if(p==='home'){need(L.month(now));need(L.month(L.add(now,-7)))}else if(p==='isi')need(L.month(S.d));else if(p==='leave'){need(S.cm);if(cfg.branches.length)for(let i=0,m=now.slice(0,7);i<12;i++,m=L.month(L.add(L.monthEnd(m),1)))need(m)}else if(p==='target'||(p==='laporan'&&S.rp!=='w')){for(const m of p==='target'?tMons():repMonths())if(m>=from0()&&m<=nowM())need(m)}else if(p!=='tetapan')for(const d of[L.add(S.w,-7),S.w,L.add(S.w,6)])need(L.month(d));
   ({home:vHome,isi:vIsi,semak:vSemak,leave:vLeave,target:vTarget,laporan:vLap,tetapan:vSet})[p]();
 }
-let rt;function refresh(){clearTimeout(rt);rt=setTimeout(()=>{if(!cfg)return;const p=page();if(p==='home')vHome();else if(p==='isi')!V._r&&months.get(L.month(S.d))?.ready&&!V.contains(document.activeElement)?vIsi():patchIsi();else if(p==='semak')vSemak();else if(p==='leave')vLeave();else if(p==='target')patchT();else if(p==='laporan'&&!document.activeElement?.dataset?.noteK)vLap()},60)}
+let rt;function refresh(){clearTimeout(rt);rt=setTimeout(()=>{if(!cfg)return;const p=page();if(p==='home')vHome();else if(p==='isi')!V._r&&months.get(L.month(S.d))?.ready&&!V.contains(document.activeElement)?vIsi():patchIsi();else if(p==='semak')vSemak();else if(p==='leave'){const id=document.activeElement?.id;vLeave();if(id&&!document.activeElement?.id)document.getElementById(id)?.focus()}else if(p==='target')patchT();else if(p==='laporan'&&!document.activeElement?.dataset?.noteK)vLap()},60)}
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 V.addEventListener('change',e=>{const i=e.target,p=page();
   if(p==='tetapan'){if(i.id==='t-m'){S.tm=i.value;keepOpen();return vSet()}return onSet(i)}
   if(i.id==='g-m'){S.tm=i.value;draw();return $('#g-m').focus()}
   if(i.dataset.g)return onTarget(i);
+  if(i.dataset.td){const s=cfg.staff.find(y=>y.id===i.dataset.td);saveEntry(now,s.branch,{att:{[s.id]:i.value}});draw();return $('#'+CSS.escape(i.id))?.focus()}
   if(i.id==='c-b'){S.cb=i.value;return draw()}
   if(i.id==='f-b'){S.b=i.value;keep('b',S.b);S.me='';keep('me','');S.mine=false;return draw()}
   if(i.id==='f-me'){S.me=i.value;keep('me',S.me);return draw()}
@@ -609,10 +617,12 @@ V.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(x.rp){S.rp=x.rp;draw();V.querySelector(`[data-rp="${x.rp}"]`).focus()}
   else if(x.mv){if(S.rp==='y')S.ry=String(+S.ry+ +x.mv);else S.rm=mAdd(S.rm,+x.mv);draw()}
   else if(x.w){S.w=L.add(S.w,+x.w);draw()}
-  else if(x.fb){S.b=x.fb;keep('b',S.b);S.d=now;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
-  else if(x.fg){S.d=now;S.mine=false;goG=x.fg;go('isi')}
+  else if(x.fb){S.g='';S.b=x.fb;keep('b',S.b);S.d=now;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
+  else if(x.fg==='Attendance'){S.cm=now.slice(0,7);go('leave')}
+  else if(x.fg){S.d=now;S.mine=false;S.g=x.fg;go('isi')}
+  else if(x.ar!==undefined){S.g=x.ar;draw();V.querySelector(`[data-ar="${x.ar}"]`).focus()}
   else if(x.pg)go(x.pg);
-  else if(x.go){S.d=x.go;S.b=x.b;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
+  else if(x.go){S.g='';S.d=x.go;S.b=x.b;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
   else if(x.copy)copy(msgFor(x.copy),b);
   else if(x.tip)$('#tip').textContent=x.tip;
   else if(b.id==='r-test'){b.disabled=true;b.textContent='Sending';window.GAS.test().then(t=>b.textContent=t,()=>b.textContent='Could not send').finally(()=>b.disabled=false)}
@@ -652,7 +662,7 @@ if(GAS){
   window.GAS.restart=kept=>{
     if(!kept)window.GAS.drop();
     for(const o of months.values())clearTimeout(o.t);
-    clearTimeout(rt);cfg=undefined;emails={};T={};E.clear();months.clear();weeks.clear();PG='home';goG='';
+    clearTimeout(rt);cfg=undefined;emails={};T={};E.clear();months.clear();weeks.clear();PG='home';S.g='';
     Object.assign(S,{me:keep('me')||'',mine:false,cb:'',d:now});if($('#dlg').open)$('#dlg').close();
     say('');V.innerHTML='<section class="first"><h1>Loading report</h1></section>';scrollTo(0,0);
     boot().then(()=>{if(Qd.size)flush()});
