@@ -92,7 +92,7 @@ end $$;
 create or replace function public.simpan(req jsonb) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
 declare who text := app.siapa(req ->> 'kod'); mgr boolean := who = 'manager'; p text := req ->> 'path';
-  patch jsonb := coalesce(nullif(req -> 'patch', 'null'), '{}'); m text[]; cfg jsonb; old jsonb; new jsonb; c jsonb; k text; s text; was text; mth text := ''; br text := '';
+  patch jsonb := coalesce(nullif(req -> 'patch', 'null'), '{}'); m text[]; cfg jsonb; old jsonb; new jsonb; c jsonb; k text; s text; was text; mth text := ''; br text := ''; x jsonb; l jsonb; today text := (now() at time zone 'Asia/Kuala_Lumpur')::date::text;
 begin
   if p is null or jsonb_typeof(patch) <> 'object' or length(req::text) > 300000 then raise exception 'DATA'; end if;
   m := regexp_match(p, '^entries/(\d{4}-\d{2}-\d{2})_([a-z0-9]+)$');
@@ -100,7 +100,7 @@ begin
     if not mgr and m[2] <> who then raise exception 'AKSES'; end if;
     mth := left(m[1], 7); br := m[2];
   elsif not mgr then raise exception 'AKSES';
-  elsif p !~ '^(config/main|manager/emails|weeks/\d{4}-\d{2}-\d{2})$' then raise exception 'DATA';
+  elsif p !~ '^(config/main|manager/emails|manager/targets|weeks/\d{4}-\d{2}-\d{2})$' then raise exception 'DATA';
   end if;
   insert into app.docs(path, month, branch, updated, doc) values (p, mth, br, 0, '{}') on conflict do nothing;
   select doc into old from app.docs where path = p for update;
@@ -133,6 +133,21 @@ begin
       s := trim(coalesce(s, ''));
       if s <> '' and s !~ '^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$' then raise exception 'DATA'; end if;
       new := new || jsonb_build_object(k, s);
+    end loop;
+  elsif p = 'manager/targets' then
+    -- "staff|month": [[date saved, amount], ...]. A correction on the same day, or before the month starts, replaces the last figure.
+    select doc into cfg from app.docs where path = 'config/main';
+    new := old;
+    for k, x in select * from jsonb_each(patch) loop
+      if k !~ '^[a-z0-9]+\|\d{4}-(0[1-9]|1[0-2])$' or jsonb_typeof(x) not in ('number', 'null')
+        or not exists (select 1 from jsonb_array_elements(cfg -> 'staff') e where e ->> 'id' = split_part(k, '|', 1)) then raise exception 'DATA'; end if;
+      if jsonb_typeof(x) = 'number' then
+        if (x #>> '{}')::numeric not between 0 and 100000000 then raise exception 'DATA'; end if;
+      end if;
+      l := coalesce(new -> k, '[]');
+      if jsonb_array_length(l) > 0 and (l -> -1 ->> 0 = today or left(today, 7) < split_part(k, '|', 2)) then l := l - (-1); end if;
+      if coalesce(l -> -1 -> 1, 'null') <> x then l := l || jsonb_build_array(jsonb_build_array(today, x)); end if;
+      new := new || jsonb_build_object(k, l);
     end loop;
   else
     new := old;

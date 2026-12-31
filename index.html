@@ -99,14 +99,16 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 .cd .boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.cd .box{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:12px}.cd .box.wide{display:block;grid-row:auto}.cd .box>label{align-self:end;margin-bottom:3px}.cd .box .st{flex:none}.cd .box label{font-size:14px;line-height:1.3;font-weight:600}.cd .box .h{font-size:13px;line-height:1.3;min-height:17px;margin-top:3px}.cd .box input[data-f]{font-size:19px;font-weight:600}.cd .box input[data-f]::placeholder{font-weight:400;font-size:16px}
 .cd .att{grid-template-columns:repeat(2,minmax(0,1fr))}.cd .lv .p{grid-template-columns:minmax(58px,.8fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.cd .lv input[type=time]{padding-inline:8px}.cd .lv .p span{font-size:14px;overflow-wrap:anywhere}
 .hd{display:flex;align-items:center;gap:18px;margin-bottom:14px}.hd h1{margin:0 0 6px}.hd p{margin:0}.ring{flex:none;display:block}.ring text{font:700 23px Poppins,Arial,sans-serif;fill:var(--ink)}
-.wk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}.wk>*{grid-column:span 12}.wk .s3{grid-column:span 3}.wk .s4{grid-column:span 4}.wk .s5{grid-column:span 5}.wk .s7{grid-column:span 7}.wk .s8{grid-column:span 8}
+.wk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}.wk>*{grid-column:span 12}.wk .s3{grid-column:span 3}.wk .s4{grid-column:span 4}.wk .s5{grid-column:span 5}.wk .s6{grid-column:span 6}.wk .s7{grid-column:span 7}.wk .s8{grid-column:span 8}
 .cd.vio{background:var(--main);border-color:var(--main);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:18px}.vio .huge{color:inherit;font-size:clamp(40px,5vw,64px);line-height:1.05}.vio p{margin:0}
 .cd.sun{background:var(--sun);border-color:var(--sun)}.cd.tea{background:var(--teal);border-color:var(--teal)}.sun h2,.tea h2{color:var(--ink)}.big{font-size:34px;font-weight:700;line-height:1.15;margin:0 0 4px}
 .rb{display:flex;align-items:center;gap:14px}.rb h2{margin:0 0 3px;font-size:18px}.rb p{margin:0;font-size:14px;line-height:1.4}.rb .ring text{font-size:22px}.cd table{font-size:15px}.wk .bars{height:170px}
-@media(max-width:1060px){.wk .s3{grid-column:span 6}.wk .s4,.wk .s5,.wk .s7,.wk .s8{grid-column:span 12}}
+@media(max-width:1060px){.wk .s3{grid-column:span 6}.wk .s4,.wk .s5,.wk .s6,.wk .s7,.wk .s8{grid-column:span 12}}
 @media(max-width:600px){.wk{gap:12px}.wk .s3{padding:14px}.rb{flex-direction:column;align-items:flex-start;gap:8px}.cd{padding:16px;border-radius:24px}.hd{gap:14px}.cd table{font-size:13px}}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--soft);margin:0 0 14px}.seg button{border:0;background:none;min-height:44px}.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover:enabled{background:var(--main);color:var(--paper)}td.l:last-child{min-width:170px}
+.ed.g{grid-template-columns:minmax(0,1fr) 160px}.ed.g p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}.up{color:#0B6B5E;font-weight:600}.dn{color:var(--red);font-weight:600}td.l,th.l{text-align:left}
 </style></head><body>
-<header><a id="hm" class="pill" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a><p id="hi"></p><nav id="nav" aria-label="Main menu"><a href="#home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#isi" title="Fill in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3"/></svg><span>Fill in</span></a><a href="#semak" title="Empty boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16v.2"/></svg><span>Empty boxes</span></a><a href="#leave" title="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Leave</span></a><a href="#laporan" title="Weekly report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/></svg><span>Weekly report</span></a><a href="#tetapan" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav></header>
+<header><a id="hm" class="pill" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a><p id="hi"></p><nav id="nav" aria-label="Main menu"><a href="#home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#isi" title="Fill in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3"/></svg><span>Fill in</span></a><a href="#semak" title="Empty boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16v.2"/></svg><span>Empty boxes</span></a><a href="#leave" title="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Leave</span></a><a href="#target" title="Staff targets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.1"/></svg><span>Staff targets</span></a><a href="#laporan" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/></svg><span>Reports</span></a><a href="#tetapan" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav></header>
 <div id="msg" role="status"></div>
 <main id="view"><section class="first"><h1>Loading report</h1><p class="mute">One moment.</p></section></main>
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
@@ -172,9 +174,9 @@ const KIND={wa:'WhatsApp status',st:'IG & FB stories',po:'IG & FB posts',tk:'Tik
 const FREQ={daily:'Required daily',weekly:'Counted weekly',monthly:'End of month',opt:'When there is any'};
 const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const GAS=!!window.GAS;let PG='home';
-let db,cfg,emails={},edit=false,now=L.today();
+let db,cfg,emails={},T={},edit=false,now=L.today();
 const E=new Map(),months=new Map(),weeks=new Map();
-const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',cm:now.slice(0,7),cb:''};
+const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',rp:'w',rm:now.slice(0,7),ry:now.slice(0,4),cm:now.slice(0,7),cb:''};
 const get=(d,b)=>E.get(L.key(d,b));
 const nm=id=>cfg.staff.find(s=>s.id===id)?.name||id;
 const bn=id=>cfg.branches.find(b=>b.id===id)?.name||id;
@@ -258,7 +260,7 @@ function vHome(){
   else if(many)h=cfg.branches.map((b,i)=>{const[d,n]=prog(b.id);return folder(i,['rack','shop','bag','fold'][i%4],b.name,`data-fb="${esc(b.id)}"`,d,n,n?`${d} of ${n} filled in today`:'Nobody working today',late(miss.filter(x=>x.b===b.id).length))}).join('');
   else{const b=cfg.branches[0].id,t=L.team(cfg,b),e=get(now,b),w=t.filter(s=>!L.AWAY[e?.att?.[s.id]]).length;
     h=['Attendance',...new Set(L.fieldsOf(cfg,b).map(f=>f.group))].map((g,i)=>{const att=g==='Attendance',[d,n]=att?[w,t.length]:prog(b,g);return folder(i,GP[g]||'doc',g,`data-fg="${esc(g)}"`,d,n,att?`${w} of ${n} working today`:n?`${d} of ${n} filled in today`:'Fill in when there is any',att?'':late(miss.filter(x=>x.f.group===g).length))}).join('')}
-  const m=now.slice(0,7),mgr=!GAS||edit,tl=[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],['leave','Leave calendar','Who is working and who is away'],...(mgr?[['laporan','Weekly report',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
+  const m=now.slice(0,7),mgr=!GAS||edit,tl=[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],['leave','Leave calendar','Who is working and who is away'],...(mgr?[['target','Staff targets','Sales target for each person'],['laporan','Reports',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
   h=`<section class="first"><h1>Daily report</h1><p>${L.hari(now)} ${L.short(now)} ${now.slice(0,4)}. ${many?'Open a branch to fill in today’s report.':'Open a folder to fill in that part of today’s report.'}${ok&&miss.length?' The white tags count boxes still empty from the last 7 days.':''}</p><div class="fs">${h}</div><div class="go">${tl.map(x=>`<button data-pg="${x[0]}">${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div></section>`;
   if(V._h!==h||!V.querySelector('.fs')){V.innerHTML=h;V._h=h}
 }
@@ -406,19 +408,89 @@ function openLeave(){
 }
 
 /* Weekly report */
+const REP=[['w','Week'],['m','Month'],['y','Year']],seg=()=>`<div class="seg" role="group" aria-label="Report period">${REP.map(([k,n])=>`<button data-rp="${k}" aria-pressed="${S.rp===k}">${n}</button>`).join('')}</div>`;
+const mAdd=(m,n)=>{const d=L.D(m+'-01');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)},mSales=m=>L.sales(cfg,get,m+'-01',L.monthEnd(m));
+const span12=(a,b)=>{const r=[];for(let m=a;m<=b;m=mAdd(m,1))r.push(m);return r};
+const from0=()=>L.month(cfg.start),nowM=()=>now.slice(0,7);
+const hits=(v,t)=>t===null?'-':`<b>${pct(v,t)}</b>`,tgt=t=>t===null?'<span class="mute">Not set</span>':rm(t);
+// "2 (2 up)", per person when a group shares its sales boxes
+const chg=(id,a,b)=>{const l=L.changes(T,id,a,b),u=l.filter(x=>x.to>x.from).length;return l.length?`${l.length} (${[u&&u+' up',l.length-u&&l.length-u+' down'].filter(Boolean).join(', ')})`:'0'};
+const chgs=(ids,a,b)=>ids.length>1?ids.map(i=>esc(nm(i))+' '+chg(i,a,b)).join('<br>'):chg(ids[0],a,b);
+const people2=r=>{const g=L.sellers(cfg,r),in_=new Set(g.flatMap(x=>x.ids));for(const s of cfg.staff)if(!in_.has(s.id)&&L.steps(T,s.id).length)g.push({b:s.branch,ids:[s.id],fields:[]});return g};
+const who2=g=>`${esc(g.ids.map(nm).join(' & '))} <span class="mute sm">${esc(bn(g.b))}${g.fields.length?'':', no sales box'}</span>`;
+const together=l=>l.some(g=>g.ids.length>1)?'<p class="sm mute" style="margin-top:10px">Names joined with & share the same sales boxes, so their sales and targets are added together.</p>':'';
+function personCard(m,mt,wk){
+  const g=people2(mt).map(g=>({g,v:L.groupSales(g,mt),w:wk?L.groupSales(g,wk):0,t:L.groupTarget(T,g,m)}));
+  if(!cfg.staff.some(s=>L.staffTarget(T,s.id,m)!==null)){ // no staff targets yet: use the targets of their sales boxes
+    const tf=L.targets(cfg,m);for(const x of g)x.t=x.g.fields.reduce((n,id)=>n+L.num(tf[id]),0)}
+  g.sort((x,y)=>y.v-x.v);
+  return `<section class="cd"><h2>Staff sales targets, ${esc(L.bulan(m))}</h2><p>Personal and bulk sales of each person.</p><div class="scroll"><table><tr><th>Name</th>${wk?'<th>This week</th>':''}<th>${wk?'Month to date':'Sales'}</th><th>Target</th><th>Hit</th><th>Target changes</th></tr>${g.map(x=>`<tr><td>${who2(x.g)}</td>${wk?`<td>${x.g.fields.length?rm(x.w):'-'}</td>`:''}<td>${x.g.fields.length?rm(x.v):'-'}</td><td>${tgt(x.t)}</td><td>${hits(x.v,x.g.fields.length?x.t:null)}</td><td>${chgs(x.g.ids,m,m)}</td></tr>`).join('')}</table></div>${together(g.map(x=>x.g))}</section>`}
+// Every target change from month a to month b, with the result that came before it.
+function before(c){
+  const m=c.mid?c.m:mAdd(c.m,-1);if(m<from0()||m>nowM())return'-';if(!months.get(m)?.ready)return'Loading';
+  const z=c.mid?c.on:L.monthEnd(m),r=L.sales(cfg,get,m+'-01',z),g=L.sellers(cfg,r).find(g=>g.ids.includes(c.id));if(!g)return'-';
+  const o=g.ids.filter(i=>i!==c.id).map(i=>L.staffTarget(T,i,m)),t=o.includes(null)?null:o.reduce((a,b)=>a+b,c.from),v=L.groupSales(g,r);
+  return `${rm(v)}${t===null?'':` of ${rm(t)} (${pct(v,t)})`} ${c.mid?'by '+L.short(c.on):(m===nowM()?'so far in ':'in ')+L.bulan(m)}${g.ids.length>1?', '+esc(g.ids.map(nm).join(' & '))+' together':''}`}
+function histCard(a,b,t){
+  const l=cfg.staff.flatMap(s=>L.changes(T,s.id,a,b)).sort((x,y)=>y.m.localeCompare(x.m)||y.on.localeCompare(x.on));
+  return `<section class="cd"><h2>Target changes, ${esc(t)}</h2>${l.length?`<div class="scroll"><table><tr><th>Name</th><th class="l">From month</th><th>Old</th><th>New</th><th>Change</th><th class="l">Result before the change</th></tr>${l.map(c=>`<tr><td>${esc(nm(c.id))}</td><td class="l">${esc(L.bulan(c.m))}<br><span class="mute sm">saved ${L.short(c.on)}</span></td><td>${rm(c.from)}</td><td>${rm(c.to)}</td><td class="${c.to>c.from?'up':'dn'}">${c.to>c.from?'Up':'Down'} ${rm(Math.abs(c.to-c.from))}${c.from?' ('+pct(Math.abs(c.to-c.from),c.from)+')':''}</td><td class="l">${before(c)}</td></tr>`).join('')}</table></div>`:'<p>No target has been changed. Setting a target for the first time is not counted as a change.</p>'}</section>`}
+const RC=['#5B2BE0','#E8A800','#12A893','#F04E40'];
+const repMonths=()=>S.rp==='m'?[mAdd(S.rm,-1),S.rm]:[mAdd(S.ry+'-01',-1),...span12(S.ry+'-01',S.ry+'-12')];
+function vRep(){
+  const y=S.rp==='y',a=y?[S.ry+'-01',from0()].sort().pop():S.rm,b=y?S.ry+'-12':S.rm,name=y?S.ry:L.bulan(S.rm),ms=span12(a,b),past=ms.filter(m=>m<=nowM());
+  const ok=repMonths().filter(m=>m>=from0()&&m<=nowM()).every(m=>months.get(m)?.ready);
+  const head=`<section class="first"><h1>${y?'Yearly':'Monthly'} report</h1>${seg()}<p>${esc(name)}${b>=nowM()?', up to '+L.short(now):''}</p><div class="row"><button data-mv="-1"${(y?+S.ry<=+from0().slice(0,4):S.rm<=from0())?' disabled':''}>&larr; Previous ${y?'year':'month'}</button><button data-mv="1"${(y?S.ry>=now.slice(0,4):S.rm>=nowM())?' disabled':''}>Next ${y?'year':'month'} &rarr;</button><button id="full">Full screen</button><button id="cp">Copy summary</button></div></section>`;
+  if(!ok){V.innerHTML=head+'<p>Loading sales</p>';return}
+  const by=Object.fromEntries(ms.map(m=>[m,mSales(m)])),mt=L.sales(cfg,get,a+'-01',L.monthEnd(b)),tg={total:0,branch:{},chan:{}};
+  for(const m of ms){const t=L.targetSum(cfg,m);tg.total+=t.total;for(const k of['branch','chan'])for(const i in t[k])tg[k][i]=(tg[k][i]||0)+t[k][i]}
+  const pm=!y&&mAdd(S.rm,-1),pv=pm&&pm>=from0()?mSales(pm).total:null,df=mt.total-pv;
+  const bars=y?ms.map(m=>[m,L.bulan(m),by[m].total,L.bulan(m).slice(0,3)]):L.range(a+'-01',L.monthEnd(b)).map((d,i)=>[d,L.hari(d)+' '+L.short(d),mt.day[d]||0,i%5===0?i+1:'']),mx=Math.max(1,...bars.map(x=>x[2]));
+  let staff;
+  if(!y)staff=personCard(S.rm,mt);
+  else{const g=people2(mt).map(g=>{const l=past.map(m=>[L.groupSales(g,by[m]),L.groupTarget(T,g,m)]).filter(x=>x[1]!==null);return{g,v:L.groupSales(g,mt),s:l.reduce((n,x)=>n+x[0],0),t:l.length?l.reduce((n,x)=>n+x[1],0):null,h:l.filter(x=>x[0]>=x[1]).length,n:l.length,now:L.groupTarget(T,g,past.at(-1)||b)}}).sort((p,q)=>q.v-p.v);
+    staff=`<section class="cd"><h2>Staff sales targets, ${S.ry}</h2><p>Personal and bulk sales of each person. Hit compares only the months that have a target.</p><div class="scroll"><table><tr><th>Name</th><th>Sales</th><th>Target to date</th><th>Hit</th><th>Months target reached</th><th>Latest target</th><th>Target changes</th></tr>${g.map(x=>`<tr><td>${who2(x.g)}</td><td>${x.g.fields.length?rm(x.v):'-'}</td><td>${tgt(x.t)}</td><td>${hits(x.s,x.g.fields.length?x.t:null)}</td><td>${x.n&&x.g.fields.length?x.h+' of '+x.n:'-'}</td><td>${tgt(x.now)}</td><td>${chgs(x.g.ids,a,b)}</td></tr>`).join('')}</table></div>${together(g.map(x=>x.g))}</section>`}
+  V.innerHTML=head+`<div class="wk"><section class="cd vio s5"><div><p>Sales in ${esc(name)}</p><div class="huge">${rm(mt.total)}</div></div><p><b>${pct(mt.total,tg.total)}</b> of the ${rm(tg.total)} target.${pv!==null&&pv?` ${df<0?'Down':'Up'} ${rm(Math.abs(df))} from ${esc(L.bulan(pm))}.`:''}</p></section>
+  <section class="cd s7"><h2>${y?'Sales by month':'Daily sales'}</h2><p id="tip" class="sm">Point at or tap a bar to see its figure.</p><div class="bars">${bars.map(x=>`<button class="w" data-tip="${esc(x[1])}: ${rm(x[2],2)}" aria-label="${esc(x[1])} ${rm(x[2])}"><i style="height:${x[2]/mx*100}%"></i></button>`).join('')}</div><div class="ax">${bars.map(x=>`<span>${x[3]}</span>`).join('')}</div></section>
+  ${cfg.branches.map((r,i)=>{const v=mt.branch[r.id]||0,t=tg.branch[r.id]||0;return `<section class="cd s3"><div class="rb">${ring(t?v/t:0,pct(v,t),'',84,RC[i%4])}<div><h2>${esc(r.name)}</h2><p><b>${rm(v)}</b></p><p class="mute">of ${rm(t)}</p></div></div></section>`}).join('')}
+  ${staff}${histCard(a,b,name)}
+  ${y?`<section class="cd"><h2>Month by month</h2><div class="scroll"><table><tr><th>Month</th>${cfg.branches.map(r=>`<th>${esc(r.name)}</th>`).join('')}<th>Total</th><th>Target</th><th>Hit</th></tr>${past.map(m=>{const t=L.targetSum(cfg,m).total;return `<tr><td>${esc(L.bulan(m))}</td>${cfg.branches.map(r=>`<td>${rm(by[m].branch[r.id]||0)}</td>`).join('')}<td><b>${rm(by[m].total)}</b></td><td>${rm(t)}</td><td><b>${pct(by[m].total,t)}</b></td></tr>`}).join('')}</table></div></section>`:''}
+  <section class="cd"><h2>Sales by channel</h2><div class="scroll"><table><tr><th>Channel</th><th>Sales</th><th>Target</th><th>Hit</th></tr>${Object.keys(CH).filter(c=>tg.chan[c]||mt.chan[c]).map(c=>`<tr><td>${CH[c]}</td><td>${rm(mt.chan[c]||0)}</td><td>${rm(tg.chan[c]||0)}</td><td><b>${pct(mt.chan[c]||0,tg.chan[c])}</b></td></tr>`).join('')}</table></div></section></div>`;
+  V._sum=`Report, ${name}\n\nSales: ${rm(mt.total,2)} of ${rm(tg.total)} (${pct(mt.total,tg.total)})\n${cfg.branches.map(r=>`- ${r.name}: ${rm(mt.branch[r.id]||0,2)}`).join('\n')}\n\nStaff\n${people2(mt).map(g=>{const l=past.map(m=>[L.groupSales(g,by[m]),L.groupTarget(T,g,m)]).filter(x=>x[1]!==null),t=l.reduce((n,x)=>n+x[1],0);return `- ${g.ids.map(nm).join(' & ')}: ${rm(L.groupSales(g,mt),2)}${l.length&&g.fields.length?` (${pct(l.reduce((n,x)=>n+x[0],0),t)} of target)`:''}`}).join('\n')}`;
+}
+
+/* Staff targets: manager only */
+const tMons=()=>span12(mAdd(S.tm.slice(0,4)+'-01',-1),S.tm.slice(0,4)+'-12');
+function vTarget(){
+  if(!edit){V.innerHTML='<section class="first"><h1>Staff targets</h1><p>This section is for the manager only.</p></section>';return}
+  V.innerHTML=`<section class="first"><h1>Staff targets</h1><p>Only the manager code can see or edit this page. Each target is one person’s personal and bulk sales for a month. <span id="state" class="mute"></span></p>
+  <div class="row"><label>Month<select id="g-m">${span12('2026-12','2027-12').map(m=>`<option value="${m}"${m===S.tm?' selected':''}>${L.bulan(m)}</option>`).join('')}</select></label></div><p class="mute" style="margin-top:12px">A target carries on to later months until you change it. Corrections made on the same day, or before the month starts, are not counted as a change.</p></section>
+  <div class="wk">${cfg.branches.map(b=>`<section class="cd s6"><h2>${esc(b.name)}</h2>${cfg.staff.filter(s=>s.branch===b.id&&s.active!==false).map(s=>`<div class="ed g"><label for="g-${esc(s.id)}"><b>${esc(s.name)}</b></label><input id="g-${esc(s.id)}" data-g="${esc(s.id)}" inputmode="decimal" autocomplete="off" placeholder="RM, not set"><p data-gi="${esc(s.id)}"></p></div>`).join('')}<p style="margin:12px 0 0"><b data-gt="${esc(b.id)}"></b></p></section>`).join('')}<div id="g-h"></div></div>`;
+  patchT();
+}
+function patchT(){
+  if(!$('#g-h'))return;const p=mAdd(S.tm,-1),r=[p,S.tm].map(m=>m>=from0()&&m<=nowM()?(months.get(m)?.ready?mSales(m):0):null);
+  for(const i of V.querySelectorAll('[data-g]')){const t=L.staffTarget(T,i.dataset.g,S.tm);if(i!==document.activeElement)i.value=t??''}
+  for(const e of V.querySelectorAll('[data-gi]')){const id=e.dataset.gi,l=[];
+    [p,S.tm].forEach((m,k)=>{if(r[k]===null)return;if(!r[k])return void l.push(L.bulan(m)+': loading');const g=L.sellers(cfg,r[k]).find(g=>g.ids.includes(id));l.push(g?`${L.bulan(m)} sales ${rm(L.groupSales(g,r[k]))}${g.ids.length>1?' ('+g.ids.map(nm).join(' & ')+' together)':''}`:'')});
+    const none=!cfg.fields.some(f=>f.active!==false&&['personal','bulk'].includes(f.chan)&&f.owners?.includes(id)),n=L.changes(T,id,S.tm.slice(0,4)+'-01',S.tm.slice(0,4)+'-12').length;
+    e.textContent=[none?'No personal or bulk sales box yet, so results can’t be tracked':'',...l,`Changed ${n} ${n===1?'time':'times'} in ${S.tm.slice(0,4)}`].filter(Boolean).join('. ')+'.'}
+  for(const e of V.querySelectorAll('[data-gt]'))e.textContent='Total '+rm(cfg.staff.filter(s=>s.branch===e.dataset.gt&&s.active!==false).reduce((n,s)=>n+(L.staffTarget(T,s.id,S.tm)||0),0));
+  $('#g-h').innerHTML=histCard(S.tm.slice(0,4)+'-01',S.tm.slice(0,4)+'-12',S.tm.slice(0,4));
+}
+function onTarget(i){const n=parse(i.value),k=i.dataset.g+'|'+S.tm;if(n===undefined||n<0){i.style.borderColor='var(--red)';return}i.style.borderColor='';
+  const v=n??null;if(v===L.staffTarget(T,i.dataset.g,S.tm))return patchT();T={...T,[k]:L.revise(T[k],v,now,S.tm)};patchT();put('manager/targets',{[k]:v},{})}
+
 function vLap(){
+  if(S.rp!=='w')return vRep();
   const a=S.w,z=L.add(a,6),m=L.month(z>now?(now>=a?now:a):z),ms=m+'-01',me=L.monthEnd(m),to=z<me?z:me;
-  const wk=L.sales(cfg,get,a,z),pv=L.sales(cfg,get,L.add(a,-7),L.add(a,-1)),mt=L.sales(cfg,get,ms,to),tg=L.targetSum(cfg,m),tf=L.targets(cfg,m);
+  const wk=L.sales(cfg,get,a,z),pv=L.sales(cfg,get,L.add(a,-7),L.add(a,-1)),mt=L.sales(cfg,get,ms,to),tg=L.targetSum(cfg,m);
   const upto=to<now?to:now,pace=+upto.slice(8)/+me.slice(8),all=L.boxes(cfg,get,a,z,now),okp=all.filter(x=>x.ok).length;
   const diff=wk.total-pv.total,days=L.range(ms,me),mx=Math.max(1,...days.map(d=>mt.day[d]||0));
   const bar=(v,t)=>`<div class="track" role="img" aria-label="${pct(v,t)} of target"><i style="width:${Math.min(100,t?v/t*100:0)}%"></i><u style="left:${pace*100}%"></u></div>`;
   const kinds=Object.keys(KIND).filter(k=>cfg.fields.some(f=>f.kind===k&&f.active!==false));
   const w=(b,k)=>{const r={done:0,goal:0};for(const f of L.fieldsOf(cfg,b))if(f.kind===k){const x=L.work(cfg,get,f,a,z,now);r.done+=x.done;r.goal+=x.goal}return r};
   const cell=x=>!x.goal&&!x.done?'<span class="mute">-</span>':`<span class="cell">${x.done.toLocaleString()} / ${x.goal.toLocaleString()}${x.goal?`<span class="track" style="display:block"><i class="${x.done/x.goal<.8?'low':''}" style="width:${Math.min(100,x.done/x.goal*100)}%"></i></span>`:''}</span>`;
-  const people=cfg.fields.filter(f=>f.chan&&f.owners?.length&&f.active!==false&&['personal','bulk'].includes(f.chan));
-  const pn={};for(const f of people){const k=f.owners.join();const o=pn[k]=pn[k]||{n:f.owners.map(nm).join(' & '),b:f.branch,wk:0,mt:0,t:0};o.wk+=wk.field[f.id]||0;o.mt+=mt.field[f.id]||0;o.t+=L.num(tf[f.id])}
-  const RC=['#5B2BE0','#E8A800','#12A893','#F04E40'];
-  V.innerHTML=`<section class="first"><h1>Weekly report</h1><p>${wspan()}</p>${weekNav()}<button id="full">Full screen</button><button id="cp">Copy summary</button></div></section>
+  V.innerHTML=`<section class="first"><h1>Weekly report</h1>${seg()}<p>${wspan()}</p>${weekNav()}<button id="full">Full screen</button><button id="cp">Copy summary</button></div></section>
   <div class="wk"><section class="cd vio s5"><div><p>Sales this week</p><div class="huge">${rm(wk.total)}</div></div><p>${pv.total?`<b>${diff<0?'Down':'Up'} ${rm(Math.abs(diff))} (${pct(Math.abs(diff),pv.total)})</b> from ${rm(pv.total)} the week before.`:'No sales recorded the week before.'}</p></section>
   <section class="cd s7"><h2>Daily sales, ${esc(L.bulan(m))}</h2><p id="tip" class="sm">The violet bars are this week.</p><div class="bars">${days.map(d=>`<button class="${d>=a&&d<=z?'w':''}" data-tip="${L.hari(d)} ${L.short(d)}: ${rm(mt.day[d]||0,2)}" aria-label="${L.short(d)} ${rm(mt.day[d]||0)}"><i style="height:${(mt.day[d]||0)/mx*100}%"></i></button>`).join('')}</div><div class="ax">${days.map((d,i)=>`<span>${i%5===0?i+1:''}</span>`).join('')}</div></section>
   ${cfg.branches.map((b,i)=>{const v=mt.branch[b.id]||0,t=tg.branch[b.id]||0;return `<section class="cd s3"><div class="rb">${ring(t?v/t:0,pct(v,t),'',84,RC[i%4])}<div><h2>${esc(b.name)}</h2><p><b>${rm(v)}</b></p><p class="mute">of ${rm(t)}</p></div></div><p class="sm mute" style="margin:12px 0 0">This week ${rm(wk.branch[b.id]||0)}, week before ${rm(pv.branch[b.id]||0)}.</p></section>`}).join('')}
@@ -426,7 +498,7 @@ function vLap(){
   <section class="cd tea s4"><h2>Required boxes</h2><p class="big">${okp} of ${all.length}</p><p>${pct(okp,all.length)} filled in this week. ${all.length-okp?all.length-okp+' still empty.':'Nothing empty.'}</p></section>
   <section class="cd"><h2>Task productivity this week</h2><p>Coral bars are below 80% of target. Leave days with nothing filled in don’t count towards the target.</p><div class="scroll"><table><tr><th>Task</th>${cfg.branches.map(b=>`<th>${esc(b.name)}</th>`).join('')}</tr>${kinds.map(k=>`<tr><td>${KIND[k]}</td>${cfg.branches.map(b=>`<td>${cell(w(b.id,k))}</td>`).join('')}</tr>`).join('')}${cfg.fields.filter(f=>!f.kind&&!f.chan&&f.target&&f.active!==false).map(f=>`<tr><td>${esc(f.label)}</td>${cfg.branches.map(b=>`<td>${b.id===f.branch?cell(L.work(cfg,get,f,a,z,now)):''}</td>`).join('')}</tr>`).join('')}</table></div></section>
   <section class="cd"><h2>Sales by channel</h2><div class="scroll"><table><tr><th>Channel</th><th>This week</th><th>Month to date</th><th>Month target</th><th>Hit</th></tr>${Object.keys(CH).filter(c=>tg.chan[c]||mt.chan[c]).map(c=>`<tr><td>${CH[c]}</td><td>${rm(wk.chan[c]||0)}</td><td>${rm(mt.chan[c]||0)}</td><td>${rm(tg.chan[c]||0)}</td><td><b>${pct(mt.chan[c]||0,tg.chan[c])}</b></td></tr>`).join('')}</table></div><p class="sm mute" style="margin-top:10px">Shopee, Lazada and TikTok Shop are filled in at month end, so they show RM0 until then.</p></section>
-  <section class="cd"><h2>Personal and bulk sales by person</h2><div class="scroll"><table><tr><th>Name</th><th>This week</th><th>Month to date</th><th>Month target</th><th>Hit</th></tr>${Object.values(pn).sort((x,y)=>y.mt-x.mt).map(p=>`<tr><td>${esc(p.n)} <span class="mute sm">${esc(bn(p.b))}</span></td><td>${rm(p.wk)}</td><td>${rm(p.mt)}</td><td>${rm(p.t)}</td><td><b>${pct(p.mt,p.t)}</b></td></tr>`).join('')}</table></div></section>
+  ${personCard(m,mt,wk)}
   <section class="cd"><h2>Presentation notes</h2><div class="notes">${[['done','Progress this week'],['issue','Issues'],['next','Plan for next week']].map(([k,t])=>`<label>${t}<textarea id="n-${k}" data-note-k="${k}"${edit?'':' readonly'}></textarea></label>`).join('')}</div><span id="state" class="mute sm"></span></section></div>`;
   loadNote();
 }
@@ -470,20 +542,22 @@ function onSet(i){
 }
 
 /* Events */
-const page=()=>GAS?PG:['home','isi','semak','leave','laporan','tetapan'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+const page=()=>GAS?PG:['home','isi','semak','leave','target','laporan','tetapan'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
 let goG='';
 const go=p=>{if(!GAS)return void(location.hash=p);PG=p;draw();scrollTo(0,0)};
 if(GAS)$('header').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.hash.slice(1))}});
 function draw(){
   if(!cfg)return;const p=page();for(const a of $('#nav').children){const on=a.hash==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   $('#hm').hidden=p==='home';$('#hi').hidden=p!=='home';$('#hi').textContent='Hello, '+(who(S.me)||(cfg.branches.length>1?'team':cfg.branches[0].name+' team'));
-  if(p==='home'){need(L.month(now));need(L.month(L.add(now,-7)))}else if(p==='isi')need(L.month(S.d));else if(p==='leave'){need(S.cm);if(cfg.branches.length)for(let i=0,m=now.slice(0,7);i<12;i++,m=L.month(L.add(L.monthEnd(m),1)))need(m)}else if(p!=='tetapan')for(const d of[L.add(S.w,-7),S.w,L.add(S.w,6)])need(L.month(d));
-  ({home:vHome,isi:vIsi,semak:vSemak,leave:vLeave,laporan:vLap,tetapan:vSet})[p]();
+  if(p==='home'){need(L.month(now));need(L.month(L.add(now,-7)))}else if(p==='isi')need(L.month(S.d));else if(p==='leave'){need(S.cm);if(cfg.branches.length)for(let i=0,m=now.slice(0,7);i<12;i++,m=L.month(L.add(L.monthEnd(m),1)))need(m)}else if(p==='target'||(p==='laporan'&&S.rp!=='w')){for(const m of p==='target'?tMons():repMonths())if(m>=from0()&&m<=nowM())need(m)}else if(p!=='tetapan')for(const d of[L.add(S.w,-7),S.w,L.add(S.w,6)])need(L.month(d));
+  ({home:vHome,isi:vIsi,semak:vSemak,leave:vLeave,target:vTarget,laporan:vLap,tetapan:vSet})[p]();
 }
-let rt;function refresh(){clearTimeout(rt);rt=setTimeout(()=>{if(!cfg)return;const p=page();if(p==='home')vHome();else if(p==='isi')!V._r&&months.get(L.month(S.d))?.ready&&!V.contains(document.activeElement)?vIsi():patchIsi();else if(p==='semak')vSemak();else if(p==='leave')vLeave();else if(p==='laporan'&&!document.activeElement?.dataset?.noteK)vLap()},60)}
+let rt;function refresh(){clearTimeout(rt);rt=setTimeout(()=>{if(!cfg)return;const p=page();if(p==='home')vHome();else if(p==='isi')!V._r&&months.get(L.month(S.d))?.ready&&!V.contains(document.activeElement)?vIsi():patchIsi();else if(p==='semak')vSemak();else if(p==='leave')vLeave();else if(p==='target')patchT();else if(p==='laporan'&&!document.activeElement?.dataset?.noteK)vLap()},60)}
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 V.addEventListener('change',e=>{const i=e.target,p=page();
   if(p==='tetapan'){if(i.id==='t-m'){S.tm=i.value;keepOpen();return vSet()}return onSet(i)}
+  if(i.id==='g-m'){S.tm=i.value;draw();return $('#g-m').focus()}
+  if(i.dataset.g)return onTarget(i);
   if(i.id==='c-b'){S.cb=i.value;return draw()}
   if(i.id==='f-b'){S.b=i.value;keep('b',S.b);S.me='';keep('me','');S.mine=false;return draw()}
   if(i.id==='f-me'){S.me=i.value;keep('me',S.me);return draw()}
@@ -498,6 +572,8 @@ V.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(x.day)openDay(x.day);
   else if(b.id==='lv-add')openLeave();
   else if(x.rq!==undefined){const s=cfg.staff.find(y=>y.id===x.s);for(const d of L.range(x.a,x.z))if(attOf(s,d)==='alp')saveEntry(d,s.branch,{att:{[s.id]:x.rq}});draw()}
+  else if(x.rp){S.rp=x.rp;draw();V.querySelector(`[data-rp="${x.rp}"]`).focus()}
+  else if(x.mv){if(S.rp==='y')S.ry=String(+S.ry+ +x.mv);else S.rm=mAdd(S.rm,+x.mv);draw()}
   else if(x.w){S.w=L.add(S.w,+x.w);draw()}
   else if(x.fb){S.b=x.fb;keep('b',S.b);S.d=now;S.mine=false;if(!L.team(cfg,S.b).some(s=>s.id===S.me))S.me='';go('isi')}
   else if(x.fg){S.d=now;S.mine=false;goG=x.fg;go('isi')}
@@ -506,7 +582,7 @@ V.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(x.copy)copy(msgFor(x.copy),b);
   else if(x.tip)$('#tip').textContent=x.tip;
   else if(b.id==='r-test'){b.disabled=true;b.textContent='Sending';window.GAS.test().then(t=>b.textContent=t,()=>b.textContent='Could not send').finally(()=>b.disabled=false)}
-  else if(b.id==='cp')copy(summary(),b);
+  else if(b.id==='cp')copy(S.rp==='w'?summary():V._sum||'',b);
   else if(b.id==='full'){document.fullscreenElement?document.exitFullscreen():V.requestFullscreen?.().catch(()=>say('Full screen is not supported here.'))}
   else if(x.addf){const id=x.addf+'_x'+Date.now().toString(36);cfg.fields.push({id,branch:x.addf,group:'Other tasks',label:'New task',type:'num',freq:'daily',target:1,owners:[],active:true});keepOpen();saveCfg();vSet();const n=V.querySelector(`[data-c=label][data-id="${id}"]`);n.focus();n.select()}
   else if(b.id==='adds'){const id='s'+Date.now().toString(36);cfg.staff.push({id,name:'New staff',branch:cfg.branches[0].id,active:true,mgr:false});keepOpen();saveCfg();vSet();const n=V.querySelector(`[data-s=name][data-id="${id}"]`);n.focus();n.select()}
@@ -519,7 +595,7 @@ async function boot(){
   const [d,u]=window.claude?.use?await Promise.all([claude.use('db'),claude.use('user')]):[];
   if(!d)return fail('The app can’t open yet','Reload this page.');
   db=d;edit=(await u?.canEdit?.())??false;
-  if(GAS)for(const a of $('#nav').children)a.hidden=!edit&&/laporan|tetapan/.test(a.hash);
+  if(GAS)for(const a of $('#nav').children)a.hidden=!edit&&/target|laporan|tetapan/.test(a.hash);
   const t=setTimeout(()=>say('Data could not be loaded yet. Check your internet; the app will keep trying.'),10000);
   db.doc('config/main').onSnapshot(s=>{
     if(!s.exists){if(!s.metadata.fromCache){clearTimeout(t);fail('No settings yet','The database has no settings yet.')}return}
@@ -530,6 +606,9 @@ async function boot(){
     if(!cfg.branches.some(b=>b.id===S.b))S.b=cfg.branches[0].id;if(!L.team(cfg,S.b).some(x=>x.id===S.me))S.me='';
     if(first||page()!=='isi'||!V.contains(document.activeElement))draw();
   },e=>{clearTimeout(t);fail('Data can’t be read','Ask your manager to check your access.')});
+  if(edit)db.doc('manager/targets').onSnapshot(s=>{T={...(s.data()||{})};
+    for(const q of[fly?.path==='manager/targets'&&fly.patch,Qd.get('manager/targets')?.patch])if(q)for(const k in q)T[k]=L.revise(T[k],q[k],now,k.split('|')[1]);
+    if(cfg)refresh()},()=>{});
   if(edit)db.doc('manager/emails').onSnapshot(s=>{emails={...(s.data()||{})};if(page()==='tetapan'&&cfg&&!V.contains(document.activeElement))vSet()},()=>{});
 }
 if(GAS){
@@ -539,7 +618,7 @@ if(GAS){
   window.GAS.restart=kept=>{
     if(!kept)window.GAS.drop();
     for(const o of months.values())clearTimeout(o.t);
-    clearTimeout(rt);cfg=undefined;emails={};E.clear();months.clear();weeks.clear();PG='home';goG='';
+    clearTimeout(rt);cfg=undefined;emails={};T={};E.clear();months.clear();weeks.clear();PG='home';goG='';
     Object.assign(S,{me:keep('me')||'',mine:false,cb:'',d:now});if($('#dlg').open)$('#dlg').close();
     say('');V.innerHTML='<section class="first"><h1>Loading report</h1></section>';scrollTo(0,0);
     boot().then(()=>{if(Qd.size)flush()});

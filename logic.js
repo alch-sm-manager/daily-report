@@ -98,6 +98,39 @@
     return { done, goal };
   }
 
+  // Staff sales targets. T holds "staffId|YYYY-MM": [[date saved, amount], ...]; a month without its own uses the one before.
+  // A correction on the same day, or before the month starts, replaces the last figure instead of counting as a change.
+  function revise(list, v, on, m) {
+    const l = (list || []).slice();
+    if (l.length && (l[l.length - 1][0] === on || on.slice(0, 7) < m)) l.pop();
+    if ((l.length ? l[l.length - 1][1] : null) !== v) l.push([on, v]);
+    return l;
+  }
+  function steps(T, id) {
+    const out = []; let cur = null;
+    for (const k of Object.keys(T).filter(k => k.startsWith(id + '|')).sort()) {
+      const m = k.slice(id.length + 1), before = cur;
+      (T[k] || []).forEach(([on, v], i) => { const to = v === null ? before : v; if (to !== cur) { out.push({ id, m, on, from: cur, to, mid: i > 0 }); cur = to; } });
+    }
+    return out;
+  }
+  const staffTarget = (T, id, m) => { const s = steps(T, id).filter(x => x.m <= m).pop(); return s ? s.to : null; };
+  // Real changes only: setting a target for the first time is not one.
+  const changes = (T, id, a, b) => steps(T, id).filter(x => x.from !== null && x.to !== null && x.m >= a && x.m <= b);
+  // People with personal or bulk sales boxes. Staff who share a box are kept together, because their sales can't be told apart.
+  function sellers(cfg, r) {
+    let g = [];
+    for (const f of cfg.fields) {
+      if (!['personal', 'bulk'].includes(f.chan) || !(f.owners || []).length || (f.active === false && !r.field[f.id])) continue;
+      const hit = g.filter(x => x.ids.some(i => f.owners.includes(i))), n = { b: f.branch, ids: [...new Set([...hit.flatMap(x => x.ids), ...f.owners])], fields: [...hit.flatMap(x => x.fields), f.id] };
+      g = g.filter(x => !hit.includes(x)).concat(n);
+    }
+    return g;
+  }
+  const groupSales = (g, r) => g.fields.reduce((n, id) => n + (r.field[id] || 0), 0);
+  // Null until everyone in the group has a target.
+  const groupTarget = (T, g, m) => { const l = g.ids.map(id => staffTarget(T, id, m)); return l.includes(null) ? null : l.reduce((a, b) => a + b, 0); };
+
   function reminders(cfg, emails, get, now, url) {
     const mon = D(now).getUTCDay() === 1;
     const miss = boxes(cfg, get, add(now, mon ? -7 : -1), add(now, -1), now).filter(x => !x.ok);
@@ -120,6 +153,6 @@
     return out;
   }
 
-  root.Logic = { AWAY, PART, D, add, today, monday, month, monthEnd, range, hari, short, bulan, key, blank, lived, num, fieldsOf, team, isAway, ownersOf, present, val, boxes, sales, targets, targetSum, work, reminders };
+  root.Logic = { AWAY, PART, D, add, today, monday, month, monthEnd, range, hari, short, bulan, key, blank, lived, num, fieldsOf, team, isAway, ownersOf, present, val, boxes, sales, targets, targetSum, work, reminders, revise, steps, staffTarget, changes, sellers, groupSales, groupTarget };
   if (typeof module !== 'undefined') module.exports = root.Logic;
 })(typeof self !== 'undefined' ? self : globalThis);
