@@ -107,7 +107,10 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 @media(max-width:600px){.wk{gap:12px}.wk .s3{padding:14px}.rb{flex-direction:column;align-items:flex-start;gap:8px}.cd{padding:16px;border-radius:24px}.hd{gap:14px}.cd table{font-size:13px}}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--soft);margin:0 0 14px}.seg button{border:0;background:none;min-height:44px}.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover:enabled{background:var(--main);color:var(--ink)}td.l:last-child{min-width:170px}
 .ed.g{grid-template-columns:minmax(0,1fr) 160px}.ed.g p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}.up{color:#1F6B58;font-weight:600}.dn{color:var(--red);font-weight:600}td.l,th.l{text-align:left}
-.sb{grid-column:1/-1;margin:10px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;color:var(--head)}.sb:first-child{margin-top:0;padding-top:0;border:0}.lv .rl{grid-column:2/-1}.lv .p:has(.rl){margin-bottom:14px}.ls{margin:8px 0 0;font-weight:600}.ls:empty{display:none}
+.sb{grid-column:1/-1;margin:10px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;color:var(--head)}.sb:first-child{margin-top:0;padding-top:0;border:0}
+.tb input{font-size:16px;font-weight:600}.tb input::placeholder{font-weight:400}.tb{grid-column:1/-1;display:grid;grid-template-columns:minmax(56px,.7fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;margin-bottom:12px;font-size:14px}.tb>b{color:var(--mute);font-size:13px}.tb>span{font-weight:600;overflow-wrap:anywhere}.cl .st{display:block;font-size:12px;line-height:1.3}.err .st{color:var(--red);font-weight:700;white-space:normal}.err input[data-bad],.err input[data-dirty]{border-color:var(--red)}
+.cd .lv .p{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}.lv .p>b{align-self:center}.lv .p>button{justify-self:end;width:44px;padding:0;border:0;font-size:22px;color:var(--mute)}.cd .lv .p label{font-size:13px;font-weight:400;color:var(--mute)}.lv .p input{color:var(--ink);font-size:16px;margin-top:2px}.lv .rl{grid-column:1/-1}.lv .add{width:auto;min-width:150px;border-radius:99px;background:var(--main);border-color:var(--main);font-weight:600;margin-bottom:6px;cursor:pointer}
+.ls{margin:8px 0 0;font-weight:600}.ls:empty{display:none}
 </style></head><body>
 <header><a id="hm" class="pill" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a><p id="hi"></p><nav id="nav" aria-label="Main menu"><a href="#home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#isi" title="Fill in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3"/></svg><span>Fill in</span></a><a href="#semak" title="Empty boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16v.2"/></svg><span>Empty boxes</span></a><a href="#leave" title="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Leave</span></a><a href="#target" title="Staff targets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.1"/></svg><span>Staff targets</span></a><a href="#laporan" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/></svg><span>Reports</span></a><a href="#tetapan" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav></header>
 <div id="msg" role="status"></div>
@@ -275,12 +278,20 @@ const ncol=()=>innerWidth>=1060?3:innerWidth>=700?2:1;
 addEventListener('resize',()=>{if(cfg&&page()==='isi'&&V._c!==ncol()&&!V.contains(document.activeElement))vIsi()});
 // How many required boxes of a group are still empty on this day.
 const gLeft=(fs,e)=>{const q=fs.filter(f=>f.freq==='daily'&&L.present(cfg,f,e).length);return[q.filter(f=>L.blank(L.val(e,f))).length,q.length]};
-// Sales by type: each person's own Personal and Bulk first, then what the whole branch shares.
-const parts=fs=>{const P=[['Personal',f=>f.chan==='personal'],['Bulk',f=>f.chan==='bulk'],['Whole branch',f=>!['personal','bulk'].includes(f.chan)]].map(([n,t])=>[n,fs.filter(t)]).filter(x=>x[1].length);return P.map(([n,l])=>(P.length>1?`<h3 class="sb">${n}</h3>`:'')+l.map(box).join('')).join('')};
+// Sales: required boxes first, then one row for each person, then the boxes filled in now and then.
+const own=f=>['personal','bulk'].includes(f.chan);
+function parts(fs){
+  const day=fs.filter(f=>f.freq==='daily'&&!own(f)),etc=fs.filter(f=>f.freq!=='daily'&&!own(f)),rows=new Map(),hd=t=>`<h3 class="sb">${t}</h3>`;
+  for(const f of fs.filter(own)){const k=(f.owners||[]).join()||f.id,o=rows.get(k)||{n:f.owners?.length?f.owners.map(nm).join(' & '):f.label,personal:[],bulk:[]};o[f.chan].push(f);rows.set(k,o)}
+  const cl=l=>`<div>${l.map(f=>`<div class="cl" data-box="${esc(f.id)}"><input id="v-${esc(f.id)}" data-f="${esc(f.id)}" inputmode="decimal" autocomplete="off" placeholder="RM" aria-label="${esc(f.label)}"><span class="st"></span></div>`).join('')}</div>`;
+  return (day.length?hd('Every day')+day.map(box).join(''):'')
+    +(rows.size?hd('Personal and bulk')+`<div class="tb"><span></span><b>Personal</b><b>Bulk</b>${[...rows.values()].map(o=>`<span>${esc(o.n)}</span>${cl(o.personal)}${cl(o.bulk)}`).join('')}</div>`:'')
+    +(etc.length?hd('Other')+etc.map(box).join(''):'');
+}
 // Unfinished cards come first. The order is set when the form opens, so cards never move while someone is typing.
 function cards(t,e){
   const F0=formFields(),gs=[...new Set(F0.map(f=>f.group))].map(g=>{const fs=F0.filter(f=>f.group===g),[l,q]=gLeft(fs,e);
-    return{k:l?0:q?2:1,z:90+fs.reduce((n,f)=>n+(f.type==='live'?150+104*t.filter(s=>!s.mgr).length:46),g==='Sales'?120:0),h:`<section class="cd" data-g="${esc(g)}"><div class="ch"><h2>${esc(g)}</h2><span class="tag"></span></div><div class="boxes">${g==='Sales'?parts(fs):fs.map(box).join('')}</div>${g==='Sales'?'<p style="margin:14px 0 0"><b id="tot"></b></p>':''}</section>`}});
+    return{k:l?0:q?2:1,z:90+fs.reduce((n,f)=>n+(f.type==='live'?210:own(f)?27:46),g==='Sales'?150:0),h:`<section class="cd" data-g="${esc(g)}"><div class="ch"><h2>${esc(g)}</h2><span class="tag"></span></div><div class="boxes">${g==='Sales'?parts(fs):fs.map(box).join('')}</div>${g==='Sales'?'<p style="margin:14px 0 0"><b id="tot"></b></p>':''}</section>`}});
   gs.push({k:1.5,z:90+38*t.length,h:`<section class="cd" data-at="1"><div class="ch"><h2>Attendance</h2><span class="tag"></span></div><div class="att">${t.map(s=>`<div><label for="a-${esc(s.id)}">${esc(s.name)}</label><select id="a-${esc(s.id)}" data-att="${esc(s.id)}"${lockAL(e?.att?.[s.id])?' disabled':''}>${attOpts(e?.att?.[s.id])}</select></div>`).join('')}</div></section>`});
   const C=Array.from({length:V._c},()=>({z:0,h:''}));
   for(const g of gs.sort((x,y)=>x.k-y.k)){const c=C.reduce((m,x)=>x.z<m.z?x:m);c.z+=g.z;c.h+=g.h}
@@ -299,9 +310,11 @@ function vIsi(){
   patchIsi(true);
   if(goG){const g=goG;goG='';setTimeout(()=>[...V.querySelectorAll('h2')].find(h=>h.textContent===g)?.closest('section').scrollIntoView({block:'start'}),80)}
 }
+// People added to a live but with nothing typed yet, for this visit only.
+const openL=new Set(),okey=(f,s)=>[S.d,S.b,f,s].join('|');
 function box(f){
   const id='v-'+esc(f.id),h=[f.hint,f.type!=='live'&&f.target&&f.freq==='daily'?'target '+f.target:'',f.freq==='monthly'?'fill in at month end':'',f.freq==='opt'?'when there is any':''].filter(Boolean).join(', ');
-  if(f.type==='live')return `<div class="box wide" data-box="${esc(f.id)}"><div class="h"><label>${esc(f.label)}</label><span class="st"></span></div><div class="lv">${L.team(cfg,f.branch).filter(s=>!s.mgr).map(s=>`<div class="p"><span>${esc(s.name)}</span><input type="time" id="${id}-${esc(s.id)}-0" aria-label="${esc(f.label+' '+s.name)} start" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="0"><input type="time" id="${id}-${esc(s.id)}-1" aria-label="${esc(f.label+' '+s.name)} end" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="1"><input class="rl" id="${id}-${esc(s.id)}-2" inputmode="decimal" autocomplete="off" placeholder="RM from this live" aria-label="${esc(f.label+' '+s.name)} sales in RM" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="2"></div>`).join('')}<label class="x"><input type="checkbox" id="${id}-none" data-live="${esc(f.id)}" data-none="1">No live today</label><input id="${id}-note" data-live="${esc(f.id)}" data-note="1" placeholder="Note, or why there was no live" aria-label="Note for ${esc(f.label)}"><p class="ls sm"></p></div></div>`;
+  if(f.type==='live')return `<div class="box wide" data-box="${esc(f.id)}"><div class="h"><label>${esc(f.label)}</label><span class="st"></span></div><div class="lv">${L.team(cfg,f.branch).filter(s=>!s.mgr).map(s=>{const a=(i,t,x)=>`<label${i===2?' class="rl"':''}>${t}<input ${x} id="${id}-${esc(s.id)}-${i}" aria-label="${esc(f.label+' '+s.name)} ${t}" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="${i}"></label>`;return `<div class="p" data-row="${esc(s.id)}" hidden><b>${esc(s.name)}</b><button data-del="${esc(f.id)}" aria-label="Remove ${esc(s.name)} from ${esc(f.label)}">&times;</button>${a(0,'Start','type="time"')}${a(1,'End','type="time"')}${a(2,'Sales from this live','inputmode="decimal" autocomplete="off" placeholder="RM"')}</div>`}).join('')}<select class="add" data-add="${esc(f.id)}" aria-label="Add a person to ${esc(f.label)}"></select><label class="x"><input type="checkbox" id="${id}-none" data-live="${esc(f.id)}" data-none="1">No live today</label><input id="${id}-note" data-live="${esc(f.id)}" data-note="1" placeholder="Note, or why there was no live" aria-label="Note for ${esc(f.label)}"><p class="ls sm"></p></div></div>`;
   return `<div class="box" data-box="${esc(f.id)}"><label for="${id}">${esc(f.label)}</label><input id="${id}" data-f="${esc(f.id)}" inputmode="${f.type==='rm'?'decimal':'numeric'}" autocomplete="off" placeholder="${f.type==='rm'?'RM':''}"><div class="h"><span>${esc(h)}</span><span class="st"></span></div></div>`;
 }
 const F=id=>cfg.fields.find(f=>f.id===id);
@@ -311,17 +324,19 @@ function patchIsi(all){
   for(const f of fs){
     const el=V.querySelector(`[data-box="${CSS.escape(f.id)}"]`);if(!el)continue;
     const v=L.val(get(slot(f),S.b),f),st=el.querySelector('.st');
-    if(f.type==='live'){for(const i of el.querySelectorAll('input')){if(i===act||i.dataset.dirty)continue;if(i.dataset.none)i.checked=!!v?.none;else if(i.dataset.i==='2'){const n=v?.rows?.[i.dataset.s]?.[2];i.value=typeof n==='number'?'RM '+n.toFixed(2):''}else i.value=i.dataset.note?v?.note||'':v?.rows?.[i.dataset.s]?.[+i.dataset.i]||''}const t=liveRm(v);el.querySelector('.ls').textContent=t?'Sales from this live: '+rm(t,2):''}
+    if(f.type==='live'){for(const i of el.querySelectorAll('input')){if(i===act||i.dataset.dirty)continue;if(i.dataset.none)i.checked=!!v?.none;else if(i.dataset.i==='2'){const n=v?.rows?.[i.dataset.s]?.[2];i.value=typeof n==='number'?'RM '+n.toFixed(2):''}else i.value=i.dataset.note?v?.note||'':v?.rows?.[i.dataset.s]?.[+i.dataset.i]||''}for(const p of el.querySelectorAll('[data-row]')){const w=v?.rows?.[p.dataset.row];p.hidden=!(w&&(w[0]||w[1]||typeof w[2]==='number')||openL.has(okey(f.id,p.dataset.row))||p.contains(act)||p.querySelector('[data-dirty]'))}
+      const ad=el.querySelector('.add'),left=[...el.querySelectorAll('[data-row][hidden]')].map(p=>p.dataset.row),h='<option value="">+ Add live</option>'+left.map(i=>`<option value="${esc(i)}">${esc(nm(i))}</option>`).join('');ad.hidden=!left.length;if(ad!==act&&ad._h!==h){ad.innerHTML=h;ad._h=h}
+      const t=liveRm(v);el.querySelector('.ls').textContent=t?'Sales from this live: '+rm(t,2):''}
     else{const i=el.querySelector('input');if(i!==act&&!i.dataset.bad)i.value=L.blank(v)?'':f.type==='rm'?L.num(v).toFixed(2):v}
     const must=f.freq==='daily'&&L.present(cfg,f,e).length>0,b=L.blank(v);
-    el.classList.toggle('miss',must&&b&&S.d<=now);
-    st.textContent=el.querySelector('[data-dirty]')?'Numbers only, not saved':b?(f.type==='live'&&liveRm(v)?'Add the time':must?(S.d<=now?'Empty':''):f.freq==='daily'?'Away':''):'Done';
+    el.classList.toggle('miss',must&&b&&S.d<now);const bad=el.querySelector('[data-dirty],[data-bad]');el.classList.toggle('err',!!bad);
+    st.textContent=bad?'Numbers only, not saved':b?(f.type==='live'&&liveRm(v)?'Add the time':must?(S.d<now?'Empty':''):f.freq==='daily'?'Away':''):el.matches('.cl')?'':'Done';
   }
   for(const i of V.querySelectorAll('[data-att]'))if(i!==act){const a=e?.att?.[i.dataset.att]||'';if(i.value!==a){i.innerHTML=attOpts(a);i.value=a}i.disabled=lockAL(a)}
   const req=fs.filter(f=>f.freq==='daily'&&L.present(cfg,f,e).length),left=req.filter(f=>L.blank(L.val(e,f))).length;
   $('#ttl').textContent=!months.get(L.month(S.d))?.ready?'Loading report':left?left+(left===1?' box left':' boxes left'):'All done';
   $('#sub').textContent=`${bn(S.b)}, ${L.hari(S.d)} ${L.short(S.d)} ${S.d.slice(0,4)}. ${req.length-left} of ${req.length} required boxes filled in. No sales or customers? Enter 0. Finished cards turn green.`;
-  for(const c of V.querySelectorAll('.cd[data-g]')){const[l,q]=gLeft(fs.filter(f=>f.group===c.dataset.g),e),x=c.querySelector('.tag'),due=S.d<=now;x.textContent=!q?'If any':l?l+' left':'Done';x.className='tag'+(l&&due?' left':'');c.classList.toggle('full',!!q&&!l)}
+  for(const c of V.querySelectorAll('.cd[data-g]')){const[l,q]=gLeft(fs.filter(f=>f.group===c.dataset.g),e),x=c.querySelector('.tag'),due=S.d<now;x.textContent=!q?'If any':l?l+' left':'Done';x.className='tag'+(l&&due?' left':'');c.classList.toggle('full',!!q&&!l)}
   const at=V.querySelector('[data-at] .tag');if(at){const T=L.team(cfg,S.b);at.textContent=T.filter(x=>!L.isAway(e,x.id)).length+' of '+T.length+' working'}
   $('#rg').outerHTML=ring(req.length?(req.length-left)/req.length:0,req.length-left+'/'+req.length,'rg',92,'var(--bar)');
   if($('#tot'))$('#tot').textContent='Total sales for the day: '+rm(L.sales({...cfg,branches:cfg.branches.filter(b=>b.id===S.b)},get,S.d,S.d).total,2);
@@ -338,7 +353,7 @@ function onField(i,commit){
   const id=i.dataset.f||i.dataset.live;if(!id)return;const f=F(id),d=slot(f),b=S.b;
   if(i.dataset.f){
     if(!commit)return;const n=parse(i.value),bad=n===undefined||(n<0&&f.type!=='rm');
-    if(bad){i.dataset.bad=1;V.querySelector(`[data-box="${CSS.escape(id)}"] .st`).textContent='Numbers only, not saved';return}
+    if(bad){i.dataset.bad=1;const x=V.querySelector(`[data-box="${CSS.escape(id)}"]`);x.classList.add('err');x.querySelector('.st').textContent='Numbers only, not saved';return}
     delete i.dataset.bad;const old=L.val(get(d,b),f)??null;if(n===old)return patchIsi();
     saveEntry(d,b,{v:{[id]:n}});patchIsi();return;
   }
@@ -572,10 +587,12 @@ V.addEventListener('change',e=>{const i=e.target,p=page();
   if(i.id==='f-b'){S.b=i.value;keep('b',S.b);S.me='';keep('me','');S.mine=false;return draw()}
   if(i.id==='f-me'){S.me=i.value;keep('me',S.me);return draw()}
   if(i.id==='f-d'){if(i.value){S.d=i.value;draw()}return}
+  if(i.dataset.add){if(!i.value)return;const f=i.dataset.add,w=i.value;openL.add(okey(f,w));i.value='';i.blur();const n=$('#'+CSS.escape(`v-${f}-none`));if(n.checked){n.checked=false;onField(n,true)}patchIsi();$('#'+CSS.escape(`v-${f}-${w}-0`))?.focus();return}
   if(i.dataset.att){saveEntry(S.d,S.b,{att:{[i.dataset.att]:i.value}});return patchIsi()}
   if(i.dataset.noteK){const n={...(weeks.get(S.w)||{}),[i.dataset.noteK]:i.value};weeks.set(S.w,n);return put('weeks/'+S.w,{[i.dataset.noteK]:i.value},{})}
   onField(i,true)});
 V.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.del){const p=b.closest('[data-row]'),l=[...p.querySelectorAll('input')],had=l.some(i=>i.value);openL.delete(okey(x.del,p.dataset.row));for(const i of l){i.value='';delete i.dataset.dirty}b.blur();if(had)onField(l[0],true);else patchIsi();return}
   if(b.id==='f-p'||b.id==='f-n'){S.d=L.add(S.d,b.id==='f-p'?-1:1);draw();$('#'+b.id).focus()}
   else if(b.id==='f-m'){S.mine=!S.mine;keep('mine',S.mine?'1':'0');draw()}
   else if(x.cm!==undefined){if(+x.cm){const d=L.D(S.cm+'-01');d.setUTCMonth(d.getUTCMonth()+ +x.cm);S.cm=d.toISOString().slice(0,7)}else S.cm=now.slice(0,7);draw()}
