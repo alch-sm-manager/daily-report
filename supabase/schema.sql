@@ -52,7 +52,9 @@ begin
         if exists (select 1 from jsonb_array_elements(cfg -> 'staff') e where e ->> 'id' = s) then
           rows := rows || jsonb_build_object(s, jsonb_build_array(
             case when r ->> 0 ~ '^\d{2}:\d{2}$' then r ->> 0 else '' end,
-            case when r ->> 1 ~ '^\d{2}:\d{2}$' then r ->> 1 else '' end));
+            case when r ->> 1 ~ '^\d{2}:\d{2}$' then r ->> 1 else '' end)
+            -- Third value: sales from this person's live, in RM.
+            || case when jsonb_typeof(r -> 2) = 'number' and (r ->> 2)::numeric between 0 and 10000000 then jsonb_build_array(r -> 2) else '[]'::jsonb end);
         end if;
       end loop;
       x := jsonb_build_object('rows', rows, 'note', left(coalesce(x ->> 'note', ''), 300), 'none', coalesce(x -> 'none' = 'true', false));

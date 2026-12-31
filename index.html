@@ -107,6 +107,7 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 @media(max-width:600px){.wk{gap:12px}.wk .s3{padding:14px}.rb{flex-direction:column;align-items:flex-start;gap:8px}.cd{padding:16px;border-radius:24px}.hd{gap:14px}.cd table{font-size:13px}}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--soft);margin:0 0 14px}.seg button{border:0;background:none;min-height:44px}.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover:enabled{background:var(--main);color:var(--ink)}td.l:last-child{min-width:170px}
 .ed.g{grid-template-columns:minmax(0,1fr) 160px}.ed.g p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}.up{color:#1F6B58;font-weight:600}.dn{color:var(--red);font-weight:600}td.l,th.l{text-align:left}
+.sb{grid-column:1/-1;margin:10px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;color:var(--head)}.sb:first-child{margin-top:0;padding-top:0;border:0}.lv .rl{grid-column:2/-1}.lv .p:has(.rl){margin-bottom:14px}.ls{margin:8px 0 0;font-weight:600}.ls:empty{display:none}
 </style></head><body>
 <header><a id="hm" class="pill" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a><p id="hi"></p><nav id="nav" aria-label="Main menu"><a href="#home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#isi" title="Fill in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 8h5M9.500 12h5M9.500 16h3"/></svg><span>Fill in</span></a><a href="#semak" title="Empty boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16v.2"/></svg><span>Empty boxes</span></a><a href="#leave" title="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Leave</span></a><a href="#target" title="Staff targets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12v.1"/></svg><span>Staff targets</span></a><a href="#laporan" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7.500 20v-6M12 20V6M16.500 20v-9"/></svg><span>Reports</span></a><a href="#tetapan" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a></nav></header>
 <div id="msg" role="status"></div>
@@ -274,10 +275,12 @@ const ncol=()=>innerWidth>=1060?3:innerWidth>=700?2:1;
 addEventListener('resize',()=>{if(cfg&&page()==='isi'&&V._c!==ncol()&&!V.contains(document.activeElement))vIsi()});
 // How many required boxes of a group are still empty on this day.
 const gLeft=(fs,e)=>{const q=fs.filter(f=>f.freq==='daily'&&L.present(cfg,f,e).length);return[q.filter(f=>L.blank(L.val(e,f))).length,q.length]};
+// Sales by type: each person's own Personal and Bulk first, then what the whole branch shares.
+const parts=fs=>{const P=[['Personal',f=>f.chan==='personal'],['Bulk',f=>f.chan==='bulk'],['Whole branch',f=>!['personal','bulk'].includes(f.chan)]].map(([n,t])=>[n,fs.filter(t)]).filter(x=>x[1].length);return P.map(([n,l])=>(P.length>1?`<h3 class="sb">${n}</h3>`:'')+l.map(box).join('')).join('')};
 // Unfinished cards come first. The order is set when the form opens, so cards never move while someone is typing.
 function cards(t,e){
   const F0=formFields(),gs=[...new Set(F0.map(f=>f.group))].map(g=>{const fs=F0.filter(f=>f.group===g),[l,q]=gLeft(fs,e);
-    return{k:l?0:q?2:1,z:90+fs.reduce((n,f)=>n+(f.type==='live'?150+52*t.filter(s=>!s.mgr).length:46),0),h:`<section class="cd" data-g="${esc(g)}"><div class="ch"><h2>${esc(g)}</h2><span class="tag"></span></div><div class="boxes">${fs.map(box).join('')}</div>${g==='Sales'?'<p style="margin:14px 0 0"><b id="tot"></b></p>':''}</section>`}});
+    return{k:l?0:q?2:1,z:90+fs.reduce((n,f)=>n+(f.type==='live'?150+104*t.filter(s=>!s.mgr).length:46),g==='Sales'?120:0),h:`<section class="cd" data-g="${esc(g)}"><div class="ch"><h2>${esc(g)}</h2><span class="tag"></span></div><div class="boxes">${g==='Sales'?parts(fs):fs.map(box).join('')}</div>${g==='Sales'?'<p style="margin:14px 0 0"><b id="tot"></b></p>':''}</section>`}});
   gs.push({k:1.5,z:90+38*t.length,h:`<section class="cd" data-at="1"><div class="ch"><h2>Attendance</h2><span class="tag"></span></div><div class="att">${t.map(s=>`<div><label for="a-${esc(s.id)}">${esc(s.name)}</label><select id="a-${esc(s.id)}" data-att="${esc(s.id)}"${lockAL(e?.att?.[s.id])?' disabled':''}>${attOpts(e?.att?.[s.id])}</select></div>`).join('')}</div></section>`});
   const C=Array.from({length:V._c},()=>({z:0,h:''}));
   for(const g of gs.sort((x,y)=>x.k-y.k)){const c=C.reduce((m,x)=>x.z<m.z?x:m);c.z+=g.z;c.h+=g.h}
@@ -298,7 +301,7 @@ function vIsi(){
 }
 function box(f){
   const id='v-'+esc(f.id),h=[f.hint,f.type!=='live'&&f.target&&f.freq==='daily'?'target '+f.target:'',f.freq==='monthly'?'fill in at month end':'',f.freq==='opt'?'when there is any':''].filter(Boolean).join(', ');
-  if(f.type==='live')return `<div class="box wide" data-box="${esc(f.id)}"><div class="h"><label>${esc(f.label)}</label><span class="st"></span></div><div class="lv">${L.team(cfg,f.branch).filter(s=>!s.mgr).map(s=>`<div class="p"><span>${esc(s.name)}</span><input type="time" id="${id}-${esc(s.id)}-0" aria-label="${esc(f.label+' '+s.name)} start" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="0"><input type="time" id="${id}-${esc(s.id)}-1" aria-label="${esc(f.label+' '+s.name)} end" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="1"></div>`).join('')}<label class="x"><input type="checkbox" id="${id}-none" data-live="${esc(f.id)}" data-none="1">No live today</label><input id="${id}-note" data-live="${esc(f.id)}" data-note="1" placeholder="Note, or why there was no live" aria-label="Note for ${esc(f.label)}"></div></div>`;
+  if(f.type==='live')return `<div class="box wide" data-box="${esc(f.id)}"><div class="h"><label>${esc(f.label)}</label><span class="st"></span></div><div class="lv">${L.team(cfg,f.branch).filter(s=>!s.mgr).map(s=>`<div class="p"><span>${esc(s.name)}</span><input type="time" id="${id}-${esc(s.id)}-0" aria-label="${esc(f.label+' '+s.name)} start" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="0"><input type="time" id="${id}-${esc(s.id)}-1" aria-label="${esc(f.label+' '+s.name)} end" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="1"><input class="rl" id="${id}-${esc(s.id)}-2" inputmode="decimal" autocomplete="off" placeholder="RM from this live" aria-label="${esc(f.label+' '+s.name)} sales in RM" data-live="${esc(f.id)}" data-s="${esc(s.id)}" data-i="2"></div>`).join('')}<label class="x"><input type="checkbox" id="${id}-none" data-live="${esc(f.id)}" data-none="1">No live today</label><input id="${id}-note" data-live="${esc(f.id)}" data-note="1" placeholder="Note, or why there was no live" aria-label="Note for ${esc(f.label)}"><p class="ls sm"></p></div></div>`;
   return `<div class="box" data-box="${esc(f.id)}"><label for="${id}">${esc(f.label)}</label><input id="${id}" data-f="${esc(f.id)}" inputmode="${f.type==='rm'?'decimal':'numeric'}" autocomplete="off" placeholder="${f.type==='rm'?'RM':''}"><div class="h"><span>${esc(h)}</span><span class="st"></span></div></div>`;
 }
 const F=id=>cfg.fields.find(f=>f.id===id);
@@ -308,11 +311,11 @@ function patchIsi(all){
   for(const f of fs){
     const el=V.querySelector(`[data-box="${CSS.escape(f.id)}"]`);if(!el)continue;
     const v=L.val(get(slot(f),S.b),f),st=el.querySelector('.st');
-    if(f.type==='live'){for(const i of el.querySelectorAll('input')){if(i===act||i.dataset.dirty)continue;if(i.dataset.none)i.checked=!!v?.none;else i.value=i.dataset.note?v?.note||'':v?.rows?.[i.dataset.s]?.[+i.dataset.i]||''}}
+    if(f.type==='live'){for(const i of el.querySelectorAll('input')){if(i===act||i.dataset.dirty)continue;if(i.dataset.none)i.checked=!!v?.none;else if(i.dataset.i==='2'){const n=v?.rows?.[i.dataset.s]?.[2];i.value=typeof n==='number'?'RM '+n.toFixed(2):''}else i.value=i.dataset.note?v?.note||'':v?.rows?.[i.dataset.s]?.[+i.dataset.i]||''}const t=liveRm(v);el.querySelector('.ls').textContent=t?'Sales from this live: '+rm(t,2):''}
     else{const i=el.querySelector('input');if(i!==act&&!i.dataset.bad)i.value=L.blank(v)?'':f.type==='rm'?L.num(v).toFixed(2):v}
     const must=f.freq==='daily'&&L.present(cfg,f,e).length>0,b=L.blank(v);
     el.classList.toggle('miss',must&&b&&S.d<=now);
-    st.textContent=b?(must?(S.d<=now?'Empty':''):f.freq==='daily'?'Away':''):'Done';
+    st.textContent=el.querySelector('[data-dirty]')?'Numbers only, not saved':b?(f.type==='live'&&liveRm(v)?'Add the time':must?(S.d<=now?'Empty':''):f.freq==='daily'?'Away':''):'Done';
   }
   for(const i of V.querySelectorAll('[data-att]'))if(i!==act){const a=e?.att?.[i.dataset.att]||'';if(i.value!==a){i.innerHTML=attOpts(a);i.value=a}i.disabled=lockAL(a)}
   const req=fs.filter(f=>f.freq==='daily'&&L.present(cfg,f,e).length),left=req.filter(f=>L.blank(L.val(e,f))).length;
@@ -324,6 +327,12 @@ function patchIsi(all){
   if($('#tot'))$('#tot').textContent='Total sales for the day: '+rm(L.sales({...cfg,branches:cfg.branches.filter(b=>b.id===S.b)},get,S.d,S.d).total,2);
 }
 function parse(s){s=s.replace(/rm|,|\s/gi,'');if(!s)return null;const n=Number(s);return isFinite(n)?n:undefined}
+// Sales typed in for a live. Kept apart from total sales, because the shop figures already include them.
+const liveRm=v=>!v||v.none?0:Object.values(v.rows||{}).reduce((n,r)=>n+L.num(r?.[2]),0);
+function liveCard(a,z){
+  const o={};for(const f of cfg.fields)if(f.type==='live')for(const d of L.range(a<cfg.start?cfg.start:a,z>now?now:z)){const v=L.val(get(d,f.branch),f);if(v&&!v.none)for(const[s,r]of Object.entries(v.rows||{})){const n=L.num(r?.[2]);if(n){const x=o[s]=o[s]||{tt:0,sp:0};x[f.kind==='sp'?'sp':'tt']+=n}}}
+  const l=Object.entries(o).sort((x,y)=>y[1].tt+y[1].sp-x[1].tt-x[1].sp),t=k=>l.reduce((n,x)=>n+x[1][k],0),row=(n,x)=>`<tr><td>${n}</td><td>${rm(x.tt)}</td><td>${rm(x.sp)}</td><td><b>${rm(x.tt+x.sp)}</b></td></tr>`;
+  return `<section class="cd"><h2>Sales from live</h2>${l.length?`<div class="scroll"><table><tr><th>Name</th><th>TikTok live</th><th>Shopee live</th><th>Total</th></tr>${l.map(([s,x])=>row(`${esc(nm(s))} <span class="mute sm">${esc(bn(cfg.staff.find(y=>y.id===s)?.branch))}</span>`,x)).join('')}${row('<b>All</b>',{tt:t('tt'),sp:t('sp')})}</table></div>`:'<p>No live sales filled in for this period.</p>'}<p class="sm mute" style="margin-top:10px">Not added to total sales, because the TikTok Shop and Shopee figures already include them.</p></section>`}
 let liveT={};
 function onField(i,commit){
   const id=i.dataset.f||i.dataset.live;if(!id)return;const f=F(id),d=slot(f),b=S.b;
@@ -334,8 +343,8 @@ function onField(i,commit){
     saveEntry(d,b,{v:{[id]:n}});patchIsi();return;
   }
   const el=i.closest('.box'),o={rows:{},note:'',none:false};
-  for(const x of el.querySelectorAll('input')){if(x.dataset.none)o.none=x.checked;else if(x.dataset.note)o.note=x.value.trim();else(o.rows[x.dataset.s]=o.rows[x.dataset.s]||['',''])[+x.dataset.i]=x.value}
-  if(Object.values(o.rows).some(r=>r[0]&&r[1])&&!i.dataset.none&&o.none){o.none=false;el.querySelector('[data-none]').checked=false}
+  for(const x of el.querySelectorAll('input')){if(x.dataset.none)o.none=x.checked;else if(x.dataset.note)o.note=x.value.trim();else if(x.dataset.i==='2'){const n=parse(x.value),bad=n===undefined||(n!==null&&(n<0||n>1e7)),was=L.val(get(d,b),f)?.rows?.[x.dataset.s]?.[2],m=bad?was:n;if(bad)x.dataset.dirty=1;else if(commit)delete x.dataset.dirty;if(typeof m==='number')(o.rows[x.dataset.s]=o.rows[x.dataset.s]||['',''])[2]=m}else(o.rows[x.dataset.s]=o.rows[x.dataset.s]||['',''])[+x.dataset.i]=x.value}
+  if(Object.values(o.rows).some(r=>r[0]&&r[1]||r[2])&&!i.dataset.none&&o.none){o.none=false;el.querySelector('[data-none]').checked=false}
   if(commit){saveEntry(d,b,{v:{[id]:o}});patchIsi()}
 }
 
@@ -452,7 +461,7 @@ function vRep(){
   V.innerHTML=head+`<div class="wk"><section class="cd vio s5"><div><p>Sales in ${esc(name)}</p><div class="huge">${rm(mt.total)}</div></div><p><b>${pct(mt.total,tg.total)}</b> of the ${rm(tg.total)} target.${pv!==null&&pv?` ${df<0?'Down':'Up'} ${rm(Math.abs(df))} from ${esc(L.bulan(pm))}.`:''}</p></section>
   <section class="cd s7"><h2>${y?'Sales by month':'Daily sales'}</h2><p id="tip" class="sm">Point at or tap a bar to see its figure.</p><div class="bars">${bars.map(x=>`<button class="w" data-tip="${esc(x[1])}: ${rm(x[2],2)}" aria-label="${esc(x[1])} ${rm(x[2])}"><i style="height:${x[2]/mx*100}%"></i></button>`).join('')}</div><div class="ax">${bars.map(x=>`<span>${x[3]}</span>`).join('')}</div></section>
   ${cfg.branches.map((r,i)=>{const v=mt.branch[r.id]||0,t=tg.branch[r.id]||0;return `<section class="cd s3"><div class="rb">${ring(t?v/t:0,pct(v,t),'',84,RC[i%4])}<div><h2>${esc(r.name)}</h2><p><b>${rm(v)}</b></p><p class="mute">of ${rm(t)}</p></div></div></section>`}).join('')}
-  ${staff}${histCard(a,b,name)}
+  ${staff}${liveCard(a+'-01',L.monthEnd(b))}${histCard(a,b,name)}
   ${y?`<section class="cd"><h2>Month by month</h2><div class="scroll"><table><tr><th>Month</th>${cfg.branches.map(r=>`<th>${esc(r.name)}</th>`).join('')}<th>Total</th><th>Target</th><th>Hit</th></tr>${past.map(m=>{const t=L.targetSum(cfg,m).total;return `<tr><td>${esc(L.bulan(m))}</td>${cfg.branches.map(r=>`<td>${rm(by[m].branch[r.id]||0)}</td>`).join('')}<td><b>${rm(by[m].total)}</b></td><td>${rm(t)}</td><td><b>${pct(by[m].total,t)}</b></td></tr>`}).join('')}</table></div></section>`:''}
   <section class="cd"><h2>Sales by channel</h2><div class="scroll"><table><tr><th>Channel</th><th>Sales</th><th>Target</th><th>Hit</th></tr>${Object.keys(CH).filter(c=>tg.chan[c]||mt.chan[c]).map(c=>`<tr><td>${CH[c]}</td><td>${rm(mt.chan[c]||0)}</td><td>${rm(tg.chan[c]||0)}</td><td><b>${pct(mt.chan[c]||0,tg.chan[c])}</b></td></tr>`).join('')}</table></div></section></div>`;
   V._sum=`Report, ${name}\n\nSales: ${rm(mt.total,2)} of ${rm(tg.total)} (${pct(mt.total,tg.total)})\n${cfg.branches.map(r=>`- ${r.name}: ${rm(mt.branch[r.id]||0,2)}`).join('\n')}\n\nStaff\n${people2(mt).map(g=>{const l=past.map(m=>[L.groupSales(g,by[m]),L.groupTarget(T,g,m)]).filter(x=>x[1]!==null),t=l.reduce((n,x)=>n+x[1],0);return `- ${g.ids.map(nm).join(' & ')}: ${rm(L.groupSales(g,mt),2)}${l.length&&g.fields.length?` (${pct(l.reduce((n,x)=>n+x[0],0),t)} of target)`:''}`}).join('\n')}`;
@@ -499,6 +508,7 @@ function vLap(){
   <section class="cd"><h2>Task productivity this week</h2><p>Coral bars are below 80% of target. Leave days with nothing filled in don’t count towards the target.</p><div class="scroll"><table><tr><th>Task</th>${cfg.branches.map(b=>`<th>${esc(b.name)}</th>`).join('')}</tr>${kinds.map(k=>`<tr><td>${KIND[k]}</td>${cfg.branches.map(b=>`<td>${cell(w(b.id,k))}</td>`).join('')}</tr>`).join('')}${cfg.fields.filter(f=>!f.kind&&!f.chan&&f.target&&f.active!==false).map(f=>`<tr><td>${esc(f.label)}</td>${cfg.branches.map(b=>`<td>${b.id===f.branch?cell(L.work(cfg,get,f,a,z,now)):''}</td>`).join('')}</tr>`).join('')}</table></div></section>
   <section class="cd"><h2>Sales by channel</h2><div class="scroll"><table><tr><th>Channel</th><th>This week</th><th>Month to date</th><th>Month target</th><th>Hit</th></tr>${Object.keys(CH).filter(c=>tg.chan[c]||mt.chan[c]).map(c=>`<tr><td>${CH[c]}</td><td>${rm(wk.chan[c]||0)}</td><td>${rm(mt.chan[c]||0)}</td><td>${rm(tg.chan[c]||0)}</td><td><b>${pct(mt.chan[c]||0,tg.chan[c])}</b></td></tr>`).join('')}</table></div><p class="sm mute" style="margin-top:10px">Shopee, Lazada and TikTok Shop are filled in at month end, so they show RM0 until then.</p></section>
   ${personCard(m,mt,wk)}
+  ${liveCard(a,z)}
   <section class="cd"><h2>Presentation notes</h2><div class="notes">${[['done','Progress this week'],['issue','Issues'],['next','Plan for next week']].map(([k,t])=>`<label>${t}<textarea id="n-${k}" data-note-k="${k}"${edit?'':' readonly'}></textarea></label>`).join('')}</div><span id="state" class="mute sm"></span></section></div>`;
   loadNote();
 }
