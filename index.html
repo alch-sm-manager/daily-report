@@ -271,7 +271,8 @@ function vHome(){
 
 /* Fill in report */
 const ro=()=>S.mine&&S.me;
-function formFields(){return L.fieldsOf(cfg,S.b).filter(f=>!ro()||L.ownersOf(cfg,f).includes(S.me))}
+// Month-end boxes show only from the 28th. They all save to the last day of the month.
+function formFields(){return L.fieldsOf(cfg,S.b).filter(f=>(f.freq!=='monthly'||+S.d.slice(8)>=28)&&(!ro()||L.ownersOf(cfg,f).includes(S.me)))}
 const slot=f=>f.freq==='monthly'?L.monthEnd(L.month(S.d)):S.d;
 const ring=(p,t,id,z,c)=>`<svg class="ring"${id?` id="${id}"`:''} role="img" aria-label="${esc(t||Math.round(p*100)+'%')}" width="${z}" height="${z}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="#EDE6FB" stroke-width="12"/><circle cx="50" cy="50" r="41" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${Math.min(1,p)*257.6} 258" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle">${esc(t)}</text></svg>`;
 const ncol=()=>innerWidth>=1060?3:innerWidth>=700?2:1;
