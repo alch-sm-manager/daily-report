@@ -174,7 +174,7 @@ window.GAS.in=new Promise(ok=>{
   const out=document.createElement('button');out.id='keluar';out.textContent=OUT();out.style.marginLeft='auto';out.onclick=()=>{if(window.GAS.unsaved()&&!out.dataset.sure){out.dataset.sure=1;out.textContent='Leave without saving';setTimeout(()=>{delete out.dataset.sure;out.textContent=OUT()},5000);return}delete out.dataset.sure;out.textContent=OUT();ls('me','');keepQ=false;window.GAS.drop();lock('')};head.append(out);
   kod?tryIn():ask();
 });
-setInterval(()=>{if(!document.hidden&&kod&&ready)quiet()},45000);
+setInterval(()=>{if(!document.hidden&&kod&&ready)quiet()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kod&&ready)quiet()});
 }
 </script>
@@ -190,7 +190,7 @@ const KIND={wa:'WhatsApp status',st:'IG & FB stories',po:'IG & FB posts',tk:'Tik
 const FREQ={daily:'Required daily',weekly:'Counted weekly',monthly:'End of month',opt:'When there is any'};
 const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const GAS=!!window.GAS;let PG='home';
-let db,cfg,emails={},T={},edit=false,now=L.today();
+let db,cfg,emails={},T={},SY=null,edit=false,now=L.today();
 const E=new Map(),months=new Map(),weeks=new Map();
 const S={b:keep('b')||'',me:keep('me')||'',d:now,mine:keep('mine')==='1',w:L.D(now).getUTCDay()===1?L.add(now,-7):L.monday(now),tm:'2027-01',rp:'w',rm:now.slice(0,7),ry:now.slice(0,4),cm:now.slice(0,7),cb:'',g:'',hb:''};
 const get=(d,b)=>E.get(L.key(d,b));
@@ -258,6 +258,10 @@ const AREA={Sales:['Sales','Quotations and invoices','Customer'],Marketing:['Con
 const areaOf=g=>Object.keys(AREA).find(a=>AREA[a].includes(g))||'Other';
 const areas=b=>{const u=new Set(L.fieldsOf(cfg,b).map(f=>areaOf(f.group)));return[...Object.keys(AREA),'Other'].filter(a=>u.has(a))};
 
+// Manager only: how the copy from the team's Google Sheet is going.
+function syncNote(){
+  if(!SY?.at)return'';const t=x=>new Date(x).toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur',hour:'numeric',minute:'2-digit'}),late=Date.now()-new Date(SY.ok||0)>15*6e4,bad=SY.bad||[];
+  return `<p class="${late?'red':'mute'} sm">${late?`Google Sheet entries are not coming in${SY.ok?' since '+L.short(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur'}).format(new Date(SY.ok)))+', '+t(SY.ok):''}. ${esc((SY.errors||[]).join('; '))}`:'Entries from the Google Sheet last copied at '+t(SY.ok)+'.'}${bad.length?` ${bad.length} ${bad.length===1?'cell':'cells'} could not be read as a number: ${esc(bad.slice(0,5).join('; '))}${bad.length>5?' and more':''}.`:''}</p>`}
 /* Home: one folder per branch, or per part of the report for a single branch */
 const PIC={
 rack:'<path d="M30 132V22h140v110M18 132h26M156 132h26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M48 34l12-8 12 8 14 14-8 10-4-4v52H46V54l-4 4-8-10z" fill="#fff"/><path d="M92 34h22l6 26 10 48H76l10-48z" fill="var(--p)"/><path d="M134 34l10-8 10 8 12 14-7 9-3-3v44h-28V54l-3 3-7-9z" fill="var(--q)"/>',
@@ -282,7 +286,7 @@ function vHome(){
   else{const b=S.hb||cfg.branches[0].id,t=L.team(cfg,b),e=get(now,b),w=t.filter(s=>!L.AWAY[e?.att?.[s.id]]).length;
     h=['Attendance',...areas(b)].map((g,i)=>{const att=g==='Attendance',[d,n]=att?[w,t.length]:prog(b,g);return folder(i,GP[g]||'doc',g,`data-fg="${esc(g)}"`,d,n,att?`${w} of ${n} working today`:n?`${d} of ${n} filled in today`:'Fill in when there is any',att?'':late(miss.filter(x=>x.b===b&&areaOf(x.f.group)===g).length))}).join('')}
   const m=now.slice(0,7),mgr=!GAS||edit,tl=S.hb?[]:[['semak','Check empty boxes',ok?(miss.length?miss.length+' empty, last 7 days':'Nothing empty, last 7 days'):''],...(many?[['leave','Attendance','Who is working and who is away']]:[]),...(mgr&&!S.hb?[['target','Staff targets','Sales target for each person'],['laporan','Reports',ok?rm(L.sales(cfg,get,m+'-01',now).total)+' in '+L.bulan(m):''],['tetapan','Settings','Targets, tasks, staff and emails']]:[])];
-  h=`<section class="first"><h1>${S.hb?esc(bn(S.hb)):'Daily report'}</h1>${S.hb?'<p><button data-hb="">&larr; All branches</button></p>':''}<p>${L.hari(now)} ${L.short(now)} ${now.slice(0,4)}. ${many?'Open a branch to fill in today’s report.':'Open a folder to fill in that part of today’s report.'}${ok&&miss.some(x=>!S.hb||x.b===S.hb)?' The white tags count boxes still empty from the last 7 days.':''}</p><div class="fs">${h}</div>${tl.length?`<div class="go">${tl.map(x=>`<button data-pg="${x[0]}">${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div>`:''}</section>`;
+  h=`<section class="first"><h1>${S.hb?esc(bn(S.hb)):'Daily report'}</h1>${S.hb?'<p><button data-hb="">&larr; All branches</button></p>':''}<p>${L.hari(now)} ${L.short(now)} ${now.slice(0,4)}. ${many?'Open a branch to fill in today’s report.':'Open a folder to fill in that part of today’s report.'}${ok&&miss.some(x=>!S.hb||x.b===S.hb)?' The white tags count boxes still empty from the last 7 days.':''}</p>${S.hb?'':syncNote()}<div class="fs">${h}</div>${tl.length?`<div class="go">${tl.map(x=>`<button data-pg="${x[0]}">${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div>`:''}</section>`;
   if(V._h!==h||!V.querySelector('.fs')){V.innerHTML=h;V._h=h}
 }
 
@@ -656,6 +660,7 @@ async function boot(){
     if(!cfg.branches.some(b=>b.id===S.b))S.b=cfg.branches[0].id;if(!L.team(cfg,S.b).some(x=>x.id===S.me))S.me='';
     if(first||page()!=='isi'||!V.contains(document.activeElement))draw();
   },e=>{clearTimeout(t);fail('Data can’t be read','Ask your manager to check your access.')});
+  if(edit)db.doc('manager/sync').onSnapshot(s=>{SY=s.data()||null;if(cfg&&page()==='home')refresh()},()=>{});
   if(edit)db.doc('manager/targets').onSnapshot(s=>{T={...(s.data()||{})};
     for(const q of[fly?.path==='manager/targets'&&fly.patch,Qd.get('manager/targets')?.patch])if(q)for(const k in q)T[k]=L.revise(T[k],q[k],now,k.split('|')[1]);
     if(cfg)refresh()},()=>{});

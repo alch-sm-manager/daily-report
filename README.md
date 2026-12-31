@@ -6,6 +6,7 @@ Daily report app for branch teams. GitHub Pages serves the page; the data is kep
 - `config.js`: database address and publishable key
 - `supabase/schema.sql`: tables, access rules and save checks
 - `supabase/functions/remind`: email reminders, started every hour by `supabase/cron.sql`
+- `supabase/functions/sync`, `supabase/sync.sql`: one-way copy from the team's Google Sheet, every minute
 
 Branch teams open their report by choosing the branch name, so anyone with the address can read and change branch entries. Reports, targets, settings and approving annual leave need the manager code.
 
