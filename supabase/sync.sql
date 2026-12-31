@@ -7,7 +7,7 @@ create or replace function app.rahsia(s text) returns void language plpgsql stab
 begin if s is null or not exists (select 1 from app.settings where key = 'secret' and value = to_jsonb(s)) then raise exception 'KOD'; end if; end $$;
 revoke all on function app.rahsia(text) from public, anon, authenticated;
 
--- This month every minute; last month every 10 minutes, for late entries. "bulan" reads one month for a test.
+-- This month every minute; last month every 10 minutes, for late entries; next month on the last day of this one. "bulan" reads one month for a test.
 create or replace function public.sync_read(secret text, bulan text default null) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
 declare s jsonb; n timestamp := now() at time zone 'Asia/Kuala_Lumpur'; ms text[];
@@ -16,7 +16,8 @@ begin
   select value into s from app.settings where key = 'sheet';
   if bulan is not null then ms := array[bulan];
   elsif not coalesce(s -> 'on' = 'true', false) then ms := '{}';
-  else ms := array[to_char(n, 'YYYY-MM')]; if extract(minute from n)::int % 10 = 0 then ms := ms || to_char(n - interval '1 month', 'YYYY-MM'); end if;
+  else ms := array[to_char(n, 'YYYY-MM')]; if to_char(n + interval '1 day', 'YYYY-MM') <> ms[1] then ms := ms || to_char(n + interval '1 day', 'YYYY-MM'); end if;
+    if extract(minute from n)::int % 10 = 0 then ms := ms || to_char(n - interval '1 month', 'YYYY-MM'); end if;
   end if;
   return jsonb_build_object('cfg', (select doc from app.docs where path = 'config/main'), 'tabs', (
     select coalesce(jsonb_agg(jsonb_build_object('month', m, 'file', s #>> array['tabs', m, 'file'], 'branch', b, 'gid', s #>> array['tabs', m, b])), '[]')
