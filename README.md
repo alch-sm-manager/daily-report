@@ -7,6 +7,8 @@ Daily report app for branch teams. GitHub Pages serves the page; the data is kep
 - `supabase/schema.sql`: tables, access rules and save checks
 - `supabase/functions/remind`: email reminders, started every hour by `supabase/cron.sql`
 
+Branch teams open their report by choosing the branch name, so anyone with the address can read and change branch entries. Reports, targets, settings and approving annual leave need the manager code.
+
 Never commit sales data, staff emails, access codes or the Gmail app password here. They belong in Supabase only.
 
 ## Product sales (`produk/`)

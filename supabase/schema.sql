@@ -1,6 +1,6 @@
 -- Daily report 2027: database, access rules and save checks.
 -- Tables live in the private schema "app", which the web API does not expose.
--- The website can only call baca() and simpan(), and both check the access code first.
+-- The website can only call baca() and simpan(), and both check who is asking first.
 create schema if not exists app;
 revoke all on schema app from public;
 create table if not exists app.docs(
@@ -28,10 +28,11 @@ begin
   return o;
 end $$;
 
+-- Branches open by name, without a code (the manager's decision, 31 Dec 2026). Only the manager needs a code.
 create or replace function app.siapa(kod text) returns text language plpgsql volatile as $$
 declare who text;
 begin
-  select id into who from app.codes where code = upper(trim(coalesce(kod, '')));
+  select id into who from app.codes where code = upper(trim(coalesce(kod, ''))) or (id <> 'manager' and upper(id) = upper(trim(coalesce(kod, '')))) limit 1;
   if who is null then perform pg_sleep(0.7); raise exception 'KOD'; end if;
   return who;
 end $$;
