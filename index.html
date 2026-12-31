@@ -118,8 +118,8 @@ dialog{border:0;border-radius:28px;padding:24px}#msg{border-radius:0 0 20px 20px
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
 <script src="config.js"></script>
 <script src="logic.js"></script>
-<style>#keluar{margin-block:8px}#masuk{max-width:420px;margin:12vh auto;padding:0 16px}#masuk input{margin:6px 0 12px;font-size:22px;letter-spacing:.08em;text-transform:uppercase}#masuk button{width:100%}</style>
-<div id="masuk" hidden><h1>Daily report</h1><p>Enter the branch code your manager gave you.</p><label for="kod">Access code</label><input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="k" id="kod-ok">Enter</button><p id="kod-e" class="red" role="alert" style="margin-top:12px"></p></div>
+<style>#keluar{margin-block:8px}#masuk{max-width:420px;margin:12vh auto;padding:0 16px}#masuk input{margin:6px 0 12px;font-size:22px;letter-spacing:.08em;text-transform:uppercase}#masuk button{width:100%}#masuk .bs{display:grid;gap:10px;margin:16px 0}#masuk .bs button{min-height:56px;font-size:18px;font-weight:700}#masuk form{margin-top:10px}</style>
+<div id="masuk" hidden><h1>Daily report</h1><p>Choose your branch.</p><div class="bs"><button class="k" data-kod="HQ">HQ</button><button class="k" data-kod="IPOH">Ipoh</button><button class="k" data-kod="KB">Kota Bharu</button><button class="k" data-kod="JB">Johor Bahru</button></div><button id="kod-m" aria-expanded="false" aria-controls="kod-f">Manager</button><form id="kod-f" hidden><label for="kod">Manager code</label><input id="kod" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="k" id="kod-ok">Enter</button></form><p id="kod-e" class="red" role="alert" style="margin-top:12px"></p></div>
 <script>
 {
 // Connects the app to the Supabase database.
@@ -140,8 +140,9 @@ async function pull(){
 const quiet=()=>{const g=gen;return pull().catch(e=>{if(g===gen&&/KOD/.test(e.message))keluar()})};
 // Forget everything read with the last code.
 const forget=()=>{gen++;ready=mgr=again=false;pulling=null;since=0;subs.length=0;docs.clear();for(const m in months)delete months[m]};
-const lock=t=>{ls('kod',null);kod='';forget();const i=document.getElementById('kod');i.value='';head.hidden=view.hidden=true;box.hidden=false;document.getElementById('kod-e').textContent=t;i.focus()};
-const keluar=()=>{keepQ=true;lock('The code has changed. Enter the new one.')};
+const showM=on=>{document.getElementById('kod-f').hidden=!on;document.getElementById('kod-m').setAttribute('aria-expanded',on)};
+const lock=t=>{ls('kod',null);kod='';forget();document.getElementById('kod').value='';showM(false);head.hidden=view.hidden=true;box.hidden=false;document.getElementById('kod-e').textContent=t;box.querySelector('.bs button').focus()};
+const keluar=()=>{keepQ=true;lock('The manager code has changed. Choose a branch, or enter the new code.')};
 const doc=p=>({get:async()=>({exists:true}),
   update:async patch=>{const g=gen;try{const d=await call('simpan',{path:p,patch});if(g===gen)store([[p,d]])}catch(e){if(g!==gen)return;if(/KOD/.test(e.message))keluar();throw{code:/AKSES|DATA|KOD/.test(e.message)?'invalid_argument':'unavailable'}}},
   onSnapshot:f=>{subs.push(ch=>ch.includes(p)&&f(snap(p)));if(ready)setTimeout(()=>f(snap(p)));return()=>{}}});
@@ -157,9 +158,14 @@ window.GAS.in=new Promise(ok=>{
   const err=document.getElementById('kod-e'),btn=document.getElementById('kod-ok'),inp=document.getElementById('kod');
   const open=()=>{box.hidden=true;head.hidden=view.hidden=false;ok()};
   const ask=t=>{box.hidden=false;head.hidden=view.hidden=true;err.textContent=t||''};
-  const tryIn=async()=>{btn.disabled=true;btn.textContent='Checking';try{await pull();ls('kod',kod);if(booted)window.GAS.restart(keepQ);booted=true;keepQ=false;open()}catch(e){ask(/KOD/.test(e.message)?'That code isn’t right. Check it with your manager.':'Can’t connect. Check your internet and try again.')}btn.disabled=false;btn.textContent='Enter'};
-  btn.onclick=()=>{kod=inp.value.trim().toUpperCase();if(kod)tryIn()};inp.onkeydown=e=>{if(e.key==='Enter')btn.click()};
-  const out=document.createElement('button');out.id='keluar';out.textContent='Sign out';out.style.marginLeft='auto';out.onclick=()=>{if(window.GAS.unsaved()&&!out.dataset.sure){out.dataset.sure=1;out.textContent='Sign out without saving';setTimeout(()=>{delete out.dataset.sure;out.textContent='Sign out'},5000);return}delete out.dataset.sure;out.textContent='Sign out';ls('me','');keepQ=false;window.GAS.drop();lock('')};head.append(out);
+  const all=on=>{for(const x of box.querySelectorAll('button'))x.disabled=on};
+  const tryIn=async()=>{all(true);btn.textContent='Checking';try{await pull();ls('kod',kod);if(booted)window.GAS.restart(keepQ);booted=true;keepQ=false;open()}catch(e){ask(/KOD/.test(e.message)?'That code isn’t right.':'Can’t connect. Check your internet and try again.')}all(false);btn.textContent='Enter';out.textContent=OUT()};
+  document.getElementById('kod-f').onsubmit=e=>{e.preventDefault();kod=inp.value.trim().toUpperCase();if(kod)tryIn()};
+  document.getElementById('kod-m').onclick=()=>{const on=document.getElementById('kod-f').hidden;showM(on);if(on)inp.focus()};
+  for(const x of box.querySelectorAll('[data-kod]'))x.onclick=()=>{kod=x.dataset.kod;tryIn()};
+  // Branches open without a code, so their button only changes branch.
+  const OUT=()=>mgr?'Sign out':'Change branch';
+  const out=document.createElement('button');out.id='keluar';out.textContent='Change branch';out.style.marginLeft='auto';out.onclick=()=>{if(window.GAS.unsaved()&&!out.dataset.sure){out.dataset.sure=1;out.textContent='Leave without saving';setTimeout(()=>{delete out.dataset.sure;out.textContent=OUT()},5000);return}delete out.dataset.sure;out.textContent=OUT();ls('me','');keepQ=false;window.GAS.drop();lock('')};head.append(out);
   kod?tryIn():ask();
 });
 setInterval(()=>{if(!document.hidden&&kod&&ready)quiet()},45000);
