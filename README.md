@@ -8,3 +8,13 @@ Daily report app for branch teams. GitHub Pages serves the page; the data is kep
 - `supabase/functions/remind`: email reminders, started every hour by `supabase/cron.sql`
 
 Never commit sales data, staff emails, access codes or the Gmail app password here. They belong in Supabase only.
+
+## Product sales (`produk/`)
+
+Daily product sales by channel, product and colour, with a month to month report. It replaces the 2026 Google Sheet.
+
+- `produk/`: the page, served at `/daily-report/produk/`. It reuses `config.js`
+- `supabase/produk/schema.sql`: tables in the private schema `produk`, and the only two calls the page can make, `produk_baca()` and `produk_simpan()`
+- `supabase/produk/products.sql`: the starting list of products and colours
+
+There is no password. Each person has a personal link ending in `#k=...`; never commit one. Managers copy or replace links under Setup.
