@@ -321,7 +321,7 @@ function vIsi(){
   <label style="flex-basis:270px">Date<span class="step"><button id="f-p" aria-label="Previous day">&larr;</button><input id="f-d" type="date" value="${S.d}"><button id="f-n" aria-label="Next day">&rarr;</button></span></label>
   <button id="f-m" aria-pressed="${!!ro()}"${S.me?'':' disabled'}>${ro()?'Show all boxes':'Only my boxes'}</button>
   <span id="state" class="mute sm" role="status"></span></div>
-  <div class="row ar" role="group" aria-label="Part of the report">${['',...areas(S.b)].map(a=>`<button data-ar="${a}" aria-pressed="${S.g===a}">${a||'Everything'}</button>`).join('')}</div></section>
+  <div class="row ar" role="group" aria-label="Part of the report">${[...areas(S.b),''].map(a=>`<button data-ar="${a}" aria-pressed="${S.g===a}">${a||'All'}</button>`).join('')}</div></section>
   ${(h=>`<div class="cols" style="max-width:${V._c*(V._c<2?560:480)}px">${h}</div>`)(cards(t,e0))}`;
   patchIsi(true);
 }
